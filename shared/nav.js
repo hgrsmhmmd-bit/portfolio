@@ -9,10 +9,12 @@
   var KEY='hs-lang';
   var here=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   var base=(document.currentScript&&document.currentScript.getAttribute('data-base'))||'';
-  function get(){try{var v=localStorage.getItem(KEY);if(v==='ar'||v==='en')return v}catch(e){}
-    return (navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en'}
+  /* Every new visit starts in English (her choice). A switch to Arabic is kept
+     only while the visitor moves between pages in the same visit. */
+  function get(){try{var v=sessionStorage.getItem(KEY);if(v==='ar'||v==='en')return v}catch(e){}
+    return 'en'}
   var HS=window.HS={lang:get(),t:function(o){return o?(o[HS.lang]!=null?o[HS.lang]:o.en):''}};
-  HS.setLang=function(l){HS.lang=l;try{localStorage.setItem(KEY,l)}catch(e){}apply();
+  HS.setLang=function(l){HS.lang=l;try{sessionStorage.setItem(KEY,l)}catch(e){}apply();
     window.dispatchEvent(new CustomEvent('hslang',{detail:l}))};
   function apply(){var r=document.documentElement;r.lang=HS.lang;r.dir=HS.lang==='ar'?'rtl':'ltr';
     var b=document.getElementById('hsLang');if(b){b.textContent=HS.lang==='ar'?'EN':'ع';
