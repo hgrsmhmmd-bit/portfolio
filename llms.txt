@@ -1,0 +1,38 @@
+# Hager Sameh — Instructional Designer & E-Learning Specialist
+
+> Hager Sameh (هاجر سامح, nickname Jojo) is an Arabic-first instructional designer from Cairo, Egypt, who turns lessons into games and interactive learning for children. 6+ years of experience; currently Senior E-Learning Specialist at Spacetoon Education, previously instructional designer at Nahdet Misr Publishing House. Works in Arabic and English. Open to full-time roles in Egypt, remote work and freelance projects.
+
+## Company work
+- Nahdet Misr Publishing House: storyboards and Articulate Storyline for turning Ministry of Education subjects into digital learning, the Wise project, the Rehlaty Arabic and Math series, whiteboard stories for Arabic and Maths, the Colleges of Excellence, and educational awareness games for UNICEF.
+- Spacetoon Education (Senior E-Learning Specialist): leads the Articulate Storyline team for the Audio (Music) subject, writes its storyboards, and builds interactive activities for the Visual and Performing subjects.
+
+## What she does
+- Interactive lesson screens: multiple choice, drag-and-drop, instant feedback.
+- Educational and awareness games (e.g. anti-bullying, safe use of social media and mobile phones).
+- Storyboards and scripts for designers, illustrators and developers.
+- Assessments aligned with learning objectives using Bloom's Taxonomy; planning with ADDIE.
+- Tools: Articulate Storyline, Camtasia, Adobe Illustrator, HTML/CSS/JavaScript, AI tools (Claude, ChatGPT, image and video generation).
+- Education: B.Ed. in Educational Technology, Faculty of Education, Capital University (formerly Helwan University), 2019.
+
+## Main pages
+- [Home](https://hgrsmhmmd-bit.github.io/): profile, experience, toolkit, FAQ.
+- [About — the journey game](https://hgrsmhmmd-bit.github.io/about.html): her career told as a short playable side-scroller.
+- [Project library](https://hgrsmhmmd-bit.github.io/library.html): every project as a storybook.
+- [Templates — Jojo Motion Lab](https://hgrsmhmmd-bit.github.io/templates.html): 41 free CSS animations for e-learning sorted by learning moment (correct, wrong, reward, tap here, enter, exit, screen transition, text, waiting), RTL-ready, plus a free Media Extractor for .pptx/.docx/.xlsx/.story files.
+- [Certificates](https://hgrsmhmmd-bit.github.io/certificates.html): TBT Diploma in Training & Business Traction (CPD accredited, 40 hours, Nov 2026), Storyline 360 JavaScript, Storyline 3, gamification, e-learning and soft-skills certificates.
+- [Contact](https://hgrsmhmmd-bit.github.io/contact.html): request form, WhatsApp, email, LinkedIn, GitHub.
+
+## Case studies
+- [Obour El Nasr · The Crossing](https://hgrsmhmmd-bit.github.io/case/obour.html): Educational Game. A two-minute game about the October 1973 crossing, where children discover for themselves why water, not weapons, broke the Bar Lev Line.
+- [HR Wish Goal](https://hgrsmhmmd-bit.github.io/case/hr.html): Comedy Mini-Game. A light dark-comedy game about wishes sent to HR, and the penalty kick that decides them.
+- [Dear AI… Understand Me](https://hgrsmhmmd-bit.github.io/case/dearai.html): AI Prompt Builder. A prompt studio that teaches the structure of a good image or video prompt, without a single lesson.
+- [Musical Alphabet Piano](https://hgrsmhmmd-bit.github.io/case/piano.html): Just for Fun. Type a name in Arabic or English and hear it as a little melody.
+- [Work Rooms](https://hgrsmhmmd-bit.github.io/case/rooms.html): Team Dashboard. A remote team shown as a building, where every member's room shows their status at a glance.
+- [A Small Question](https://hgrsmhmmd-bit.github.io/case/work.html): Playful Persuasion. "Work from home tomorrow?" A page where the No button simply refuses to be pressed.
+- [FlowCash](https://hgrsmhmmd-bit.github.io/case/flowcash.html): AI Ad Film. A 55-second ad film for a money-tracking app, built entirely with AI from her story and scene-by-scene direction.
+- [Color Quest in Jelly Kingdom](https://hgrsmhmmd-bit.github.io/case/colorquest.html): Design Challenge. A colour-mixing lesson in Articulate Storyline for children aged 6 to 7, where mixing the primary colours helps a jelly shop open.
+
+## Links
+- LinkedIn: https://www.linkedin.com/in/hager-sameh%F0%9F%92%A1%F0%9F%94%8E-bba706183/
+- GitHub: https://github.com/hgrsmhmmd-bit
+- Email: hgrsmhmmd@gmail.com

@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About Hager Sameh · The Journey Game</title>
+<meta name="description" content="Meet instructional designer Hager Sameh through a two-minute game: walk with Jojo from her Educational Technology degree to Nahdet Misr Publishing House and Spacetoon Education.">
+<link rel="canonical" href="https://hgrsmhmmd-bit.github.io/about.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hager Sameh">
+<meta property="og:title" content="About Hager Sameh · The Journey Game"><meta property="og:description" content="Meet instructional designer Hager Sameh through a two-minute game: walk with Jojo from her Educational Technology degree to Nahdet Misr Publishing House and Spacetoon Education.">
+<meta property="og:image" content="https://hgrsmhmmd-bit.github.io/og.jpg"><meta property="og:url" content="https://hgrsmhmmd-bit.github.io/about.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "Hager's Journey", "url": "https://hgrsmhmmd-bit.github.io/about.html", "mainEntity": {"@id": "https://hgrsmhmmd-bit.github.io/#hager", "@type": "Person", "name": "Hager Sameh"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,600&family=Cinzel:wght@500;700&family=Sora:wght@300;400;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one full-screen side-scrolling storybook stage; HUD floats on top, story cards drop in from above. Single committed look. */
+:root{
+  --ink:#0b1430;        /* site navy */
+  --paper:#f6eedb;      /* site paper */
+  --hijab:#1f5a3c;      /* character green */
+  --gold:#d4ab57;       /* site gold */
+  --line:rgba(212,171,87,.75);
+  --mist:#efe6d6;
+  --f-display:"Readex Pro","Sora",system-ui,sans-serif;
+  --f-body:"Sora","Readex Pro",system-ui,sans-serif;
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+*,*::before,*::after{box-sizing:border-box}
+html[lang=ar] .card .tag{font-family:var(--f-display);letter-spacing:0;font-size:13px}
+html[lang=ar] body{--f-body:"El Messiri",Tahoma,sans-serif}
+html,body{height:100%;margin:0;overflow:hidden;background:#060b1a;color:var(--ink);font-family:var(--f-body)}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none;z-index:5;padding-inline-end:max(66px,calc(env(safe-area-inset-right,0px) + 56px))}
+.pill{pointer-events:auto;background:rgba(6,11,26,.72);color:#eef1f8;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:5px 14px;
+  font:500 14px/1.6 var(--f-display);box-shadow:0 10px 30px -12px #000a;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pill b{color:var(--gold)}
+.zone{flex:1;min-width:0;justify-content:center;overflow:hidden;text-overflow:ellipsis}
+.zone span{overflow:hidden;text-overflow:ellipsis}
+.btns{display:flex;gap:8px}
+button{font-family:var(--f-display);cursor:pointer}
+.icon{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(6,11,26,.72);
+  box-shadow:0 10px 30px -12px #000a;font:600 14px/1 var(--f-display);color:var(--gold);padding:0}
+.icon:active,.cta:active,.pad:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.track{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top,0px));width:min(420px,70vw);height:8px;
+  background:rgba(6,11,26,.55);border:1px solid var(--line);border-radius:9px;z-index:5;pointer-events:none}
+.track i{position:absolute;top:-1px;bottom:-1px;left:0;border-radius:9px;background:var(--gold);width:0}
+.track em{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#0b1430;border:1.5px solid var(--gold)}
+.track em.on{background:var(--gold)}
+
+.card{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);opacity:0;
+  width:min(520px,calc(100vw - 32px));background:var(--paper);border:1.5px solid var(--gold);border-radius:18px;
+  box-shadow:0 24px 50px -18px #000c;padding:16px 20px 14px;z-index:6;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s;pointer-events:none}
+.card.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.clogo{float:inline-end;height:54px;width:auto;margin:0 0 6px 12px;max-width:110px;object-fit:contain}
+html[lang=ar] .clogo{margin:0 12px 6px 0}
+.card .tag{font:600 12px/1.4 "Cinzel",var(--f-display);color:#8a6a2a;letter-spacing:.12em;display:flex;gap:6px;align-items:center}
+.card .tag::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.card p{margin:6px 0 12px;font:400 clamp(15px,2vw,18px)/1.7 var(--f-body);text-wrap:pretty}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card .btns{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--gold);font-weight:500}
+.card small{font:600 12px var(--f-body);opacity:.6}
+.cta{background:var(--ink);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:8px 22px;font-size:15px;font-weight:600}
+.cta.alt{background:transparent;color:var(--ink);border-color:#8a6a2a}
+
+.overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:8;background:rgba(6,11,26,.45);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.panel{background:var(--paper);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 30px 70px -20px #000;
+  padding:22px 26px;max-width:460px;width:100%;text-align:center;display:grid;gap:10px;justify-items:center}
+.panel img{height:min(150px,22vh);width:auto;image-rendering:auto}
+.panel h1{margin:0;font:italic 400 clamp(36px,6vw,54px)/1.05 "Bodoni Moda",Georgia,serif;color:var(--ink);text-wrap:balance}
+html[lang=ar] .panel h1{font:700 clamp(32px,6vw,46px)/1.2 var(--f-display);font-style:normal}
+.panel h1 span{color:#8a6a2a}
+.panel p{margin:0;color:#2a2230;font:400 15.5px/1.65 var(--f-body);text-wrap:pretty}
+.keys{font:600 13px/1.6 var(--f-body);opacity:.7}
+.keys kbd{font:600 12px var(--f-display);border:1px solid #8a6a2a;border-bottom-width:3px;border-radius:6px;padding:0 6px;background:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+a.cta{text-decoration:none;display:inline-block}
+
+.pads{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:5;display:none;justify-content:space-between;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none}
+.pads{direction:ltr}
+.pads div{display:flex;gap:12px}
+.pad{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(6,11,26,.78);
+  box-shadow:0 10px 24px -10px #000;font:700 22px/1 var(--f-display);color:var(--gold);touch-action:none;user-select:none;-webkit-user-select:none}
+.pad.jump{background:var(--gold);color:var(--ink);width:74px;height:74px}
+@media (pointer:coarse){.pads{display:flex}}
+@media (max-width:560px){.pill{font-size:13px;padding:3px 10px}.icon{width:36px;height:36px}.track{top:calc(56px + env(safe-area-inset-top,0px))}}
+@media (max-height:500px){.card{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:translate(0,-20px);width:min(440px,56vw);top:calc(58px + env(safe-area-inset-top,0px));padding:10px 14px}
+  .card.show{transform:translate(0,0)}.card p{font-size:15px;margin:4px 0 8px}.track{display:none}.panel{padding:14px 20px;gap:6px}.panel img{height:16vh}.panel h1{font-size:30px}.panel p{font-size:14px}}
+
+/* ---------- Nahdet Misr gallery (opens from the gallery stop) ---------- */
+.gal{position:fixed;inset:0;z-index:9;overflow:auto;color:#eef1f8;
+  background:radial-gradient(70% 50% at 50% 0%,#d4ab5733,transparent 70%),
+   repeating-linear-gradient(90deg,#0d1736 0 120px,#0b142f 120px 122px),#0a1230;
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.gal::after{content:"";position:fixed;left:0;right:0;bottom:0;height:22vh;pointer-events:none;background:linear-gradient(transparent,#3a2410cc),repeating-linear-gradient(90deg,#4a2f14 0 80px,#3f2810 80px 82px);opacity:.55;z-index:-1}
+.gal-in{max-width:1080px;margin:0 auto;display:grid;gap:22px;justify-items:center;text-align:center}
+.gal-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;padding-inline:52px}
+.gal-top img{height:56px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.gal h2{margin:0;font:italic 400 clamp(30px,5vw,52px)/1.1 "Bodoni Moda",Georgia,serif;color:#f3e7c4}
+html[lang=ar] .gal h2{font:700 clamp(30px,5vw,48px)/1.3 "Aref Ruqaa",serif}
+.gal .sub{margin:0;max-width:60ch;color:#c9d2e6;font-size:15.5px;line-height:1.7}
+.gbtn{background:#0a1230;color:#d4ab57;border:1px solid #d4ab57;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600}
+.gbtn.gold{background:linear-gradient(180deg,#f3d58e,#c79a3e);color:#1b1640;border-color:#f3d58e}
+.ghall{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 30px;padding:20px 0 10px;width:100%}
+.gbook{position:relative;width:min(220px,40vw);aspect-ratio:3/4.2;border:0;padding:0;background:none;cursor:pointer;perspective:1300px;color:inherit}
+.gbook .pg{position:absolute;inset:3% 2% 3% 4%;border-radius:3px 6px 6px 3px;background:repeating-linear-gradient(90deg,#efe4c8 0 2px,#e2d4b0 2px 3px)}
+.gbook .fc{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:var(--c);transform-origin:left center;transition:transform .7s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 20px 30px -12px #000c,inset 6px 0 10px -4px #0008;background-image:radial-gradient(120% 80% at 50% 15%,#ffffff2e,transparent 60%),linear-gradient(90deg,#0006,transparent 9%);overflow:hidden}
+html[lang=ar] .gbook .fc{transform-origin:right center}
+.gbook .fc::before{content:"";position:absolute;inset:9px;border:1.5px solid #d4ab57;border-radius:4px}
+.gbook .in{position:absolute;inset:22px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gbook .k{font:600 10px/1.3 "Cinzel",serif;letter-spacing:.2em;color:#f3d58e}
+html[lang=ar] .gbook .k{font:600 12px/1.4 var(--f-display);letter-spacing:0}
+.gbook .w{width:82%;aspect-ratio:16/10;border-radius:999px 999px 8px 8px;overflow:hidden;border:1.5px solid #d4ab57}
+.gbook .w img{width:100%;height:100%;object-fit:cover;display:block}
+.gbook h3{margin:auto 0 2px;font:italic 600 21px/1.1 "Bodoni Moda",Georgia,serif;color:#fbf3dc;text-wrap:balance}
+html[lang=ar] .gbook h3{font:700 22px/1.3 "Aref Ruqaa",serif}
+.gbook:hover .fc,.gbook:focus-visible .fc{transform:rotateY(-30deg)}
+html[lang=ar] .gbook:hover .fc,html[lang=ar] .gbook:focus-visible .fc{transform:rotateY(30deg)}
+.gbook.soon{cursor:default;opacity:.55}.gbook.soon .fc{background:#1a2550;border:1.5px dashed #d4ab57}.gbook.soon:hover .fc{transform:none}
+.gbook .ped{position:absolute;left:-8%;right:-8%;bottom:-18px;height:12px;border-radius:3px;background:linear-gradient(#e9c46a,#8f6420);box-shadow:0 10px 20px -6px #000}
+/* opened book: two-page spread */
+.spread{display:grid;grid-template-columns:1fr 1.25fr;width:100%;max-width:1020px;border-radius:12px;overflow:hidden;background:#f6eedb;color:#2a2230;
+  box-shadow:0 40px 80px -30px #000,0 0 0 1.5px #d4ab57;text-align:start;animation:open .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{transform:perspective(1400px) rotateY(-14deg) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.spread .lp{padding:26px 26px 22px;display:grid;gap:10px;align-content:start;background:linear-gradient(90deg,#f6eedb 85%,#e6d9b8)}
+html[lang=ar] .spread .lp{background:linear-gradient(-90deg,#f6eedb 85%,#e6d9b8)}
+.spread .lp .k{font:600 12px/1.4 "Cinzel",serif;letter-spacing:.18em;color:#8a6a2a}
+html[lang=ar] .spread .lp .k{font:600 13px var(--f-display);letter-spacing:0}
+.spread h3{margin:0;font:italic 600 30px/1.1 "Bodoni Moda",Georgia,serif;color:#1f2a55}
+html[lang=ar] .spread h3{font:700 30px/1.35 "Aref Ruqaa",serif}
+.spread p{margin:0;font-size:15px;line-height:1.75}
+.spread ul{margin:0;padding-inline-start:20px;font-size:14.5px;line-height:1.7}
+.spread li::marker{color:#b3333f}
+.spread .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.spread .note{font-size:12.5px;opacity:.7}
+.spread .rp{position:relative;background:#0a1230;display:grid;grid-template-rows:1fr auto;min-height:0}
+.scn{position:relative;aspect-ratio:16/9;overflow:hidden}
+.scn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s,transform 4s linear;transform:scale(1.04)}
+.scn img.on{opacity:1;transform:scale(1)}
+.scn .cap{position:absolute;inset-inline:12px;bottom:12px;background:#0a1230d9;color:#f3e7c4;border:1px solid #d4ab5788;border-radius:999px;padding:4px 14px;font-size:13px;justify-self:center;width:max-content;max-width:calc(100% - 24px);margin:auto}
+.idea{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:14px 14px 0;color:#eef1f8}
+.idea p{margin:0;font-size:15px;line-height:1.7;text-align:center;min-height:3.4em}
+.arr{width:38px;height:38px;border-radius:50%;border:1px solid #d4ab57;background:#0a1230;color:#d4ab57;font-size:22px;line-height:1;padding:0}
+.dots{display:flex;gap:6px;justify-content:center;padding:10px;direction:ltr}
+.dots button{width:9px;height:9px;border-radius:50%;border:1px solid #d4ab57;background:transparent;padding:0}
+.dots button.on{background:#d4ab57}
+@media (max-width:760px){.spread{grid-template-columns:1fr}.spread .rp{order:-1}.gal-top img{height:40px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.spread{animation:none}.scn img{transition:opacity .3s}}
+</style>
+</head>
+<body data-nav="compact">
+
+<section class="sr-only" aria-label="Hager's journey as text">
+  <h1>Hager Sameh's journey · رحلة هاجر سامح</h1>
+  <p>Hager Sameh is an instructional designer and e-learning specialist from Cairo, Egypt. هاجر سامح مصممة تعليمية وأخصائية تعلّم إلكتروني من القاهرة.</p>
+  <h2>B.Ed. in Educational Technology</h2><p>Faculty of Education, Capital University (formerly Helwan University). This is where her favourite question started: how do people learn best?</p>
+  <h2>Nahdet Misr Publishing House</h2><p>Storyboards and Articulate Storyline for turning Ministry of Education subjects into digital learning, the Wise project, the Rehlaty Arabic and Math series, whiteboard stories for Arabic and Maths, the Colleges of Excellence, and awareness games for UNICEF. She wrote the scripts and storyboards that designers, illustrators and developers build from, designed assessments with Bloom's Taxonomy across science, Arabic, English and maths, and built educational awareness games on bullying and on using social media and mobile phones safely.</p>
+  <h2>The Nahdet Misr Gallery</h2><p>Grade 1 Maths (Number Zero, Representing Data by Bar Graph, Ordering Numbers up to 99): Hager explained the lessons, wrote the storyboards, built them in Articulate Storyline and added the sound effects; every activity grows out of the explanation and continues its story. Creating a Line Plot: Hager's own idea and sequence. An interactive maths lesson told as a story, with decision points for the learner; she built it in Articulate Storyline and added the sound design.</p>
+  <h2>Spacetoon Education · Senior E-Learning Specialist</h2><p>She leads the Articulate Storyline team for the Audio (Music) subject, writes its storyboards, builds interactive activities for the Visual and Performing subjects, turns lesson objectives into games children enjoy, and uses AI tools such as Claude and ChatGPT to move faster from idea to finished lesson.</p>
+  <p><a href="index.html">Portfolio home</a> · <a href="library.html">Projects</a> · <a href="contact.html">Contact</a></p>
+</section>
+<canvas id="stage" aria-label="Hager's journey game"></canvas>
+
+<div class="hud">
+  <div class="pill" id="stars" dir="ltr">⭐ <b id="starN">0</b>/<span id="starT">0</span></div>
+  <div class="pill zone"><span id="zoneName"></span></div>
+  <div class="btns">
+    <button class="icon" id="muteBtn" aria-label="Sound">♪</button>
+  </div>
+</div>
+<div class="track" id="track"><i id="trackFill"></i></div>
+
+<div class="card" id="card" role="dialog" aria-live="polite">
+  <img class="clogo" id="cardLogo" alt="" hidden><div class="tag" id="cardTag"></div>
+  <p id="cardText"></p>
+  <div class="row"><small id="cardHint"></small><span class="btns"><button class="cta ghost" id="cardProj" type="button" hidden></button><button class="cta" id="cardBtn"></button></span></div>
+</div>
+
+<div class="overlay" id="startScreen">
+  <div class="panel">
+    <img src="jojo/wave.webp" alt="">
+    <h1 id="t_title"></h1>
+    <p id="t_sub"></p>
+    <div class="keys" id="t_keys"></div>
+    <button class="cta" id="startBtn"></button>
+  </div>
+</div>
+
+<div class="overlay" id="endScreen" hidden>
+  <div class="panel">
+    <img src="jojo/success.webp" alt="">
+    <h1 id="e_title"></h1>
+    <p id="e_text"></p>
+    <div class="actions">
+      <a class="cta" id="worksLink" href="library.html"></a>
+      <button class="cta alt" id="againBtn"></button>
+    </div>
+  </div>
+</div>
+
+
+<div class="gal" id="gal" hidden role="dialog" aria-modal="true" aria-labelledby="galT">
+  <div class="gal-in">
+    <div class="gal-top"><img src="logos/nahdet-misr.webp" alt="Nahdet Misr"><button class="gbtn" id="galBack"></button></div>
+    <h2 id="galT"></h2>
+    <p class="sub" id="galSub"></p>
+    <div class="ghall" id="ghall"></div>
+    <div class="spread" id="spread" hidden></div>
+  </div>
+</div>
+<div class="pads" aria-hidden="true">
+  <div><button class="pad" data-k="left">◀</button><button class="pad" data-k="right">▶</button></div>
+  <div><button class="pad jump" data-k="jump">⤒</button></div>
+</div>
+
+<script src="shared/projects.js"></script>
+<script src="shared/nav.js"></script>
+<script>
+(()=>{
+/* ---------- text ---------- */
+const T={
+ ar:{dir:'rtl',title:'رحلة <span>هاجر</span>',sub:'امشِ مع جوجو في محطات شغلها، من الجامعة لحد النهارده. جمّع النجوم واقفز فوق الصناديق.',
+   keys:'<kbd>→</kbd> <kbd>←</kbd> للمشي · <kbd>Space</kbd> للقفز',start:'يلا نبدأ الرحلة',next:'كمّل',hint:'Enter أو ← للمتابعة',
+   endT:'وصلنا! ⭐',endP:(n,t)=>`جمعت ${n} من ${t} نجمة. الرحلة لسه مكمّلة، والمحطة الجاية ممكن تبقى مشروعك.`,works:'شوف أعمالي',again:'العب تاني',lang:'EN',enter:'ادخل المعرض 🖼️',galT:'معرض نهضة مصر',galSub:'هنا الكتب اللي اشتغلت عليها في دار نهضة مصر. اختار كتاب، وقلّب في مشاهده عشان تفهم الفكرة اللي ورا كل خطوة.',back:'كمّل الرحلة ←',close:'رجوع للمعرض',play:'شغّل الدرس ▶',scenes:'مشاهد من المشروع',soon:'كتاب جاي قريب',offline:'النسخة اللي بتتلعب هتشتغل لما الموقع ينزل أونلاين.',plX:'إغلاق ✕',
+   zones:['البداية','دار نهضة مصر','سبيستون للتعليم','النهارده']},
+ en:{dir:'ltr',title:'Hager’s <span>Journey</span>',sub:'Walk with Jojo through the stops of her career, from university to today. Collect stars and jump over the crates.',
+   keys:'<kbd>←</kbd> <kbd>→</kbd> to walk · <kbd>Space</kbd> to jump',start:'Start the journey',next:'Continue',hint:'Enter or → to continue',
+   endT:'We made it! ⭐',endP:(n,t)=>`You collected ${n} of ${t} stars. The journey continues, and the next stop could be your project.`,works:'See my work',again:'Play again',lang:'ع',enter:'Enter the gallery 🖼️',galT:'The Nahdet Misr Gallery',galSub:'These are the books I worked on at Nahdet Misr Publishing House. Pick one and flip through its scenes to see the idea behind every step.',back:'Back to the journey →',close:'Back to the gallery',play:'Play the lesson ▶',scenes:'Scenes from the project',soon:'Next book, coming soon',offline:'The playable version runs once the site is live.',plX:'Close ✕',
+   zones:['Start','Nahdet Misr','Spacetoon Education','Today']}
+};
+const STOPS=[
+ {x:420, pose:['wave','clap'],fps:1.4,tag:{ar:'أهلًا 👋',en:'Hello 👋'},
+  ar:'أنا هاجر سامح، مصممة تعليمية وأخصائية تعلّم إلكتروني. تعالَ نتمشّى سوا في رحلتي.',en:'I’m Hager Sameh, an instructional designer and e-learning specialist. Walk with me through my journey.'},
+ {x:1050,pose:['idea'],fps:1,tag:{ar:'بكالوريوس تكنولوجيا التعليم',en:'B.Ed. Educational Technology'},
+  ar:'في كلية التربية بدأ السؤال اللي لسه شاغلني: إزاي الناس بتتعلّم أحسن؟',en:'At the Faculty of Education my favourite question started: how do people learn best?'},
+ {x:1800,projects:'nahda',logo:'logos/nahdet-misr',logoAlt:'Nahdet Misr',pose:['search0','search1','search2'],fps:2.5,tag:{ar:'دار نهضة مصر للنشر',en:'Nahdet Misr Publishing'},
+  ar:'حوّلت مواد الوزارة لمواد ديجيتال، واشتغلت على وايز، ورحلتي عربي وMath، وكليات التميّز، وألعاب توعوية لليونيسف.',en:'I turned Ministry of Education subjects into digital learning and worked on Wise, Rehlaty Arabic and Math, the Colleges of Excellence and awareness games for UNICEF.'},
+ {x:2450,pose:['book0','book1','book2'],fps:1.6,tag:{ar:'Storyboard · السيناريو',en:'Storyboards · Scripts'},
+  ar:'بكتب السيناريو والـ Storyboard اللي بيمشي عليهم المصممين والرسامين والمبرمجين.',en:'I write the scripts and storyboards that designers, illustrators and developers build from.'},
+ {x:2620,gallery:true,logo:'logos/nahdet-misr',logoAlt:'Nahdet Misr',pose:['book0','book1','book2'],fps:1.6,tag:{ar:'معرض نهضة مصر 🖼️',en:'The Nahdet Misr Gallery 🖼️'},
+  ar:'هنا معرض صغير لشغلي في نهضة مصر. كل مشروع كتاب، ادخل وافتحه.',en:'A little gallery of my work at Nahdet Misr. Every project is a book: step in and open one.'},
+ {x:3010,pose:['chest'],fps:1,tag:{ar:'التقييم · تصنيف بلوم',en:'Assessment · Bloom’s Taxonomy'},
+  ar:'أسئلة واختبارات مبنية على الأهداف التعليمية، في العلوم والعربي والإنجليزي والرياضيات.',en:'Questions and assessments built on learning objectives, across science, Arabic, English and maths.'},
+ {x:3270,pose:['cheer','clap'],fps:1.6,tag:{ar:'ألعاب تربوية توعوية',en:'Awareness games'},
+  ar:'وعملنا ألعاب تعليمية توعوية لليونيسف: ضد التنمر، وإزاي نستخدم السوشيال ميديا والموبايل بأمان.',en:'We built educational awareness games for UNICEF: standing up to bullying, and using social media and mobile phones safely.'},
+ {x:3950,projects:'spacetoon',logo:'logos/spacetoon-education',logoAlt:'Spacetoon Education',pose:['work0','work1'],fps:.9,tag:{ar:'سبيستون للتعليم · Senior E-Learning Specialist',en:'Spacetoon Education · Senior E-Learning Specialist'},
+  ar:'بدير فريق Articulate Storyline لمادة السمعي (الموسيقى)، وبنفّذ أنشطة تفاعلية لمادتي البصري والأدائي.',en:'I lead the Articulate Storyline team for the Audio (Music) subject and build interactive activities for the Visual and Performing subjects.'},
+ {x:4700,pose:['jumpjoy','wave'],fps:2.6,tag:{ar:'التعلّم باللعب',en:'Game-Based Learning'},
+  ar:'وبحوّل أهداف الدرس لألعاب وتحديات بيحبها الأطفال.',en:'And I turn lesson objectives into games and challenges kids actually enjoy.'},
+ {x:5300,pose:['clap','wave'],fps:1.2,tag:{ar:'الذكاء الاصطناعي',en:'AI Tools'},
+  ar:'وبستخدم Claude وChatGPT وأدوات الصور والفيديو عشان أختصر الطريق من الفكرة للدرس النهائي.',en:'I use Claude, ChatGPT and image and video tools to shorten the road from idea to finished lesson.'},
+ {x:6050,pose:['success'],fps:1,end:true,tag:{ar:'6+ سنين ولسه بنكمّل',en:'6+ years and counting'},
+  ar:'دي مش نهاية الرحلة، دي بس المحطة اللي إحنا فيها دلوقتي.',en:'This isn’t the end of the road, just the stop we’re at right now.'}
+];
+const WORLD=6400;
+const ZONES=[ // sky top, sky bottom, ground top
+ {from:0,   sky:['#9fd6f2','#ffe2c2'],grass:'#7cbf5a',kind:'hills'},
+ {from:1400,sky:['#f3d9a8','#fbeed6'],grass:'#b07a45',kind:'library'},
+ {from:3500,sky:['#251b52','#6a4aa8'],grass:'#5b4a8f',kind:'space'},
+ {from:5650,sky:['#ffb86b','#ffe3a1'],grass:'#e0a83a',kind:'today'}
+];
+const CRATES=[750,1290,2150,2820,3400,4320,5000,5520].map(x=>({x,w:84,h:84}));
+const STARS=[];
+CRATES.forEach(c=>STARS.push({x:c.x+42,y:210}));
+[[560,90],[640,120],[1230,90],[1600,110],[2000,100],[2330,90],[2650,110],[3000,90],[3330,120],[3750,100],[4120,110],[4500,90],[4880,130],[5150,100],[5480,110],[5850,120]].forEach(([x,y])=>STARS.push({x,y}));
+STARS.forEach(s=>s.got=false);
+
+/* ---------- assets ---------- */
+const NAMES=['idle0','idle1','idle2','idle3','jump','wave','clap','idea','success','cheer','jumpjoy','work0','work1','book0','book1','book2','chest','search0','search1','search2'];
+for(let i=0;i<10;i++)NAMES.push('walk'+i);
+const IMG={};
+const load=n=>new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>r();im.src=(n.startsWith('logos/')?'':'jojo/')+n+'.webp';IMG[n]=im});
+/* company logos on the zone signs and on their story cards */
+const LOGOS=[null,'logos/nahdet-misr','logos/spacetoon-education',null];const LOGO_H=[0,110,70,0];
+NAMES.push('logos/nahdet-misr','logos/spacetoon-education');
+
+/* ---------- state ---------- */
+const cv=document.getElementById('stage'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1,K=1,GY=0;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;
+  K=Math.max(.5,Math.min(1.05,H*0.25/190, W/700));GY=H*0.82}
+addEventListener('resize',resize);resize();
+
+let lang=(window.HS&&HS.lang)||'en',mode='intro',cam=0,t=0,stopIdx=0,activeStop=null,stopT=0;
+const P={x:150,y:0,vx:0,vy:0,ground:true,face:1,anim:0};
+const keys={left:false,right:false,jump:false};let jumpBuf=0;
+const fx=[];
+let muted=false,AC=null;
+
+/* ---------- sound ---------- */
+function tone(f,d,type='sine',v=.12,slide=0,delay=0){if(muted||!AC)return;const t0=AC.currentTime+delay;const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t0+d);
+  g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
+const sfx={star(){tone(988,.08,'square',.05);tone(1319,.14,'square',.05,0,.07)},
+  jump(){tone(330,.18,'triangle',.1,2)},
+  stop(){[523,659,784].forEach((f,i)=>tone(f,.35,'sine',.09,0,i*.08))},
+  end(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.4,'triangle',.08,0,i*.1))}};
+
+/* ---------- helpers ---------- */
+const lerp=(a,b,u)=>a+(b-a)*u;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,u)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],u))).join(',')})`};
+function zoneAt(x){let i=0;ZONES.forEach((z,k)=>{if(x>=z.from)i=k});return i}
+function zoneBlend(x){const i=zoneAt(x);const nz=ZONES[i+1];if(nz&&x>nz.from-350){const u=(x-(nz.from-350))/350;return[i,i+1,u]}return[i,i,0]}
+function rnd(seed){let s=seed;return()=>(s=(s*16807)%2147483647)/2147483647}
+const sx=wx=>(wx-cam)*K, sy=wy=>GY-wy*K;
+
+/* decorations, generated once */
+const DECO=[];
+(function(){const r=rnd(7);
+ ZONES.forEach((z,zi)=>{const to=(ZONES[zi+1]||{from:WORLD+400}).from;const n0=DECO.length;
+  if(z.kind==='hills'){for(let x=z.from-200;x<to+200;x+=260)DECO.push({k:'hill',f:.35,x:x*.35+r()*80,s:.8+r()*.7,c:r()<.5?'#a7d98a':'#8fcd73'});
+    for(let x=z.from;x<to;x+=420)DECO.push({k:'cloud',f:.15,x:x*.15+r()*200,y:.12+r()*.2,s:.7+r()*.6})}
+  if(z.kind==='library'){for(let x=z.from;x<to;x+=170)DECO.push({k:'shelf',f:.4,x:x*.4,h:.45+r()*.25,seed:Math.floor(r()*1e6)});
+    const L='أبتثجحخدذرزسشصضطظعغفقكلمنهوي';for(let x=z.from;x<to;x+=140)DECO.push({k:'letter',f:.65,x:x*.65+r()*60,y:.18+r()*.3,ch:L[Math.floor(r()*L.length)],rot:r()-.5})}
+  if(z.kind==='space'){for(let i=0;i<120;i++)DECO.push({k:'star',f:.08,x:z.from*.08+r()*((to-z.from)*.08+W/K),y:r()*.65,s:r()});
+    for(let x=z.from;x<to;x+=700)DECO.push({k:'planet',f:.22,x:x*.22+r()*100,y:.15+r()*.25,s:.6+r()*.8,c:['#ff9fb5','#7fd6c9','#ffd36b','#a99cff'][Math.floor(r()*4)]});
+    for(let x=z.from;x<to;x+=330)DECO.push({k:'quiz',f:.6,x:x*.6+r()*80,y:.2+r()*.25,v:Math.floor(r()*3),rot:(r()-.5)*.3})}
+  if(z.kind==='today'){DECO.push({k:'sun',f:.1,x:z.from*.1+300,y:.3});
+    for(let x=z.from;x<to+300;x+=150)DECO.push({k:'flag',f:.5,x:x*.5,c:['#d9486b','#1f5a3c','#e8b13a','#5b8fd9'][Math.floor(r()*4)]})}
+  for(let i=n0;i<DECO.length;i++)DECO[i].z=zi;
+ });})();
+
+/* ---------- drawing ---------- */
+function drawSky(){const c=cam+W/K/2;const[a,b,u]=zoneBlend(c);
+  const g=ctx.createLinearGradient(0,0,0,GY);g.addColorStop(0,mix(ZONES[a].sky[0],ZONES[b].sky[0],u));g.addColorStop(1,mix(ZONES[a].sky[1],ZONES[b].sky[1],u));
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,GY+2)}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function drawDeco(){const ink='#2b2140';const[za,zb,zu]=zoneBlend(cam+W/K/2);
+ for(const d of DECO){const al=d.z===za?(za===zb?1:1-zu):d.z===zb?zu:0;if(al<=0.01)continue;const X=(d.x-cam*d.f)*K;if(X<-400||X>W+400)continue;ctx.globalAlpha=al;
+  if(d.k==='hill'){ctx.fillStyle=d.c;ctx.beginPath();ctx.ellipse(X,GY,220*d.s*K,140*d.s*K,0,Math.PI,0);ctx.fill()}
+  else if(d.k==='cloud'){ctx.fillStyle='rgba(255,255,255,.85)';const y=H*d.y,s=d.s*K;[[0,0,40],[35,-12,32],[65,2,30],[-30,6,26]].forEach(([a,b,r])=>{ctx.beginPath();ctx.arc(X+a*s,y+b*s,r*s,0,7);ctx.fill()})}
+  else if(d.k==='shelf'){const r=rnd(d.seed),h=GY*d.h,w=150*K,top=GY-h;ctx.fillStyle='rgba(122,78,40,.28)';ctx.fillRect(X,top,w,h);
+    const rows=4;for(let i=0;i<rows;i++){const y=top+i*h/rows;let bx=X+6*K;while(bx<X+w-14*K){const bw=(8+r()*10)*K,bh=(h/rows)*(.55+r()*.35);
+      ctx.fillStyle=['rgba(217,72,107,.35)','rgba(31,90,60,.35)','rgba(232,177,58,.45)','rgba(91,143,217,.35)'][Math.floor(r()*4)];ctx.fillRect(bx,y+h/rows-bh-4*K,bw,bh);bx+=bw+2*K}
+      ctx.fillStyle='rgba(122,78,40,.45)';ctx.fillRect(X,y+h/rows-4*K,w,4*K)}}
+  else if(d.k==='letter'){ctx.save();ctx.translate(X,H*d.y+Math.sin(t*1.3+d.x)*8);ctx.rotate(d.rot*.5);ctx.font=`800 ${46*K}px "El Messiri",Lora,serif`;
+    ctx.fillStyle='rgba(176,122,69,.35)';ctx.textAlign='center';ctx.fillText(d.ch,0,0);ctx.restore()}
+  else if(d.k==='star'){ctx.fillStyle=`rgba(255,248,220,${.35+.5*Math.abs(Math.sin(t*1.5+d.s*9))})`;ctx.fillRect(X,H*d.y,2+d.s*2,2+d.s*2)}
+  else if(d.k==='planet'){const y=H*d.y,r=34*d.s*K;ctx.fillStyle=d.c;ctx.beginPath();ctx.arc(X,y,r,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=3*K;ctx.beginPath();ctx.ellipse(X,y,r*1.6,r*.45,-.3,0,7);ctx.stroke()}
+  else if(d.k==='quiz'){ctx.save();ctx.translate(X,H*d.y+Math.sin(t+d.x)*6);ctx.rotate(d.rot);const w=96*K,h=62*K;ctx.globalAlpha=.8;
+    ctx.fillStyle='#fff8ec';rr(-w/2,-h/2,w,h,10*K);ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke();
+    if(d.v===0){[['#7cbf5a',-14],['#fff',4],['#fff',22]].forEach(([c,y],i)=>{ctx.fillStyle=c;ctx.strokeStyle=ink;rr(-w/2+10*K,y*K-14*K,w-20*K,12*K,6*K);ctx.fill();ctx.stroke()})}
+    else if(d.v===1){ctx.fillStyle='#7cbf5a';ctx.beginPath();ctx.arc(0,0,20*K,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=5*K;ctx.beginPath();ctx.moveTo(-9*K,0);ctx.lineTo(-2*K,8*K);ctx.lineTo(11*K,-8*K);ctx.stroke()}
+    else{ctx.fillStyle='#e8b13a';rr(-w/2+10*K,-12*K,30*K,24*K,5*K);ctx.fill();ctx.setLineDash([4,3]);ctx.strokeStyle=ink;rr(w/2-40*K,-12*K,30*K,24*K,5*K);ctx.stroke();ctx.setLineDash([])}
+    ctx.restore()}
+  else if(d.k==='sun'){const y=H*d.y;ctx.save();ctx.translate(X,y);ctx.rotate(t*.1);ctx.fillStyle='rgba(255,255,255,.25)';
+    for(let i=0;i<12;i++){ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(500,-40);ctx.lineTo(500,40);ctx.fill()}ctx.restore();
+    ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(X,y,70*K,0,7);ctx.fill()}
+  else if(d.k==='flag'){const y=GY*0.32;ctx.strokeStyle='rgba(43,33,64,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,y);ctx.quadraticCurveTo(X+75*K,y+30*K,X+150*K,y);ctx.stroke();
+    ctx.fillStyle=d.c;ctx.beginPath();ctx.moveTo(X+60*K,y+22*K);ctx.lineTo(X+90*K,y+24*K);ctx.lineTo(X+75*K,y+52*K);ctx.fill()}
+ }ctx.globalAlpha=1}
+function drawGround(){const c=cam+W/K/2;const[a,b,u]=zoneBlend(c);ctx.fillStyle='#6b4a34';ctx.fillRect(0,GY,W,H-GY);
+  ctx.fillStyle=mix(ZONES[a].grass,ZONES[b].grass,u);ctx.fillRect(0,GY,W,16*K);
+  ctx.fillStyle='rgba(43,33,64,.9)';ctx.fillRect(0,GY+16*K,W,3*K);
+  ctx.fillStyle='rgba(0,0,0,.12)';const off=(cam*K)%(60*K);for(let x=-off;x<W;x+=60*K){ctx.fillRect(x,GY+30*K,26*K,8*K);ctx.fillRect(x+30*K,GY+56*K,18*K,6*K)}
+  // zone signs
+  ZONES.forEach((z,i)=>{const X=sx(z.from+80);if(X<-260||X>W+260)return;const ink='#2b2140';
+   const logo=LOGOS[i]&&IMG[LOGOS[i]];const label=T[lang].zones[i];
+   ctx.font=`800 ${18*K}px "El Messiri",Lora,serif`;const tw=ctx.measureText(label).width;
+   if(logo&&logo.width){ // a signboard that carries the company logo
+     const lh=LOGO_H[i]*K,lw=logo.width/logo.height*lh,bw=Math.max(lw,tw)+34*K,bh=lh+52*K,top=sy(150)-bh+6*K;
+     ctx.fillStyle='#8a5a33';ctx.fillRect(X-5*K,sy(150),10*K,150*K);
+     ctx.fillStyle='#fffaf0';rr(X-bw/2,top,bw,bh,12*K);ctx.fill();ctx.lineWidth=3*K;ctx.strokeStyle=ink;ctx.stroke();
+     ctx.strokeStyle='#d4ab57';ctx.lineWidth=1.5*K;rr(X-bw/2+5*K,top+5*K,bw-10*K,bh-10*K,9*K);ctx.stroke();
+     ctx.drawImage(logo,X-lw/2,top+12*K,lw,lh);
+     ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction=T[lang].dir;ctx.font=`700 ${15*K}px "El Messiri",Lora,serif`;
+     ctx.fillText(label,X,top+bh-19*K);ctx.direction='ltr';ctx.textBaseline='alphabetic';return}
+   ctx.fillStyle='#8a5a33';ctx.fillRect(X-5*K,sy(150),10*K,150*K);
+   const w=tw+30*K;ctx.fillStyle='#fff8ec';rr(X-w/2,sy(190),w,44*K,10*K);ctx.fill();ctx.lineWidth=3*K;ctx.strokeStyle=ink;ctx.stroke();
+   ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction=T[lang].dir;ctx.fillText(label,X,sy(168));ctx.direction='ltr';ctx.textBaseline='alphabetic'})}
+function drawCrate(c){const X=sx(c.x),Y=sy(c.h),w=c.w*K,h=c.h*K;const ink='#2b2140';
+  ctx.fillStyle='#c98b4c';rr(X,Y,w,h,6*K);ctx.fill();ctx.lineWidth=3*K;ctx.strokeStyle=ink;ctx.stroke();
+  ctx.strokeStyle='#8a5a33';ctx.lineWidth=5*K;ctx.beginPath();ctx.moveTo(X+10*K,Y+10*K);ctx.lineTo(X+w-10*K,Y+h-10*K);ctx.moveTo(X+w-10*K,Y+10*K);ctx.lineTo(X+10*K,Y+h-10*K);ctx.stroke();
+  ctx.strokeStyle=ink;ctx.lineWidth=2*K;ctx.strokeRect(X+7*K,Y+7*K,w-14*K,h-14*K)}
+function starPath(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath()}
+function drawStar(s){if(s.got)return;const X=sx(s.x),Y=sy(s.y+Math.sin(t*3+s.x)*6);if(X<-40||X>W+40)return;
+  ctx.save();ctx.translate(X,Y);ctx.scale(Math.cos(t*2.4+s.x)*.25+.85,1);starPath(0,0,16*K);ctx.fillStyle='#ffd34d';ctx.fill();ctx.lineWidth=2.5*K;ctx.strokeStyle='#2b2140';ctx.stroke();ctx.restore()}
+function drawSprite(name,x,y,flip){const im=IMG[name];if(!im||!im.width)return;const w=im.width*K,h=im.height*K;const X=sx(x),Y=sy(y);
+  ctx.fillStyle='rgba(43,33,64,.18)';ctx.beginPath();ctx.ellipse(X,GY+2,w*.32,6*K,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(X,Y);if(flip)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h,w,h);ctx.restore()}
+
+/* the gallery pavilion that stands at the gallery stop */
+function drawGallery(){const g=STOPS.find(s=>s.gallery);if(!g)return;const cx=g.x+40,X=sx(cx);if(X<-400||X>W+400)return;
+  const w=300*K,h=320*K,base=GY,top=base-h,l=X-w/2;ctx.save();
+  ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(X,base+4,w*.55,12*K,0,0,7);ctx.fill();
+  ctx.fillStyle='#f6eedb';ctx.strokeStyle='#2b2140';ctx.lineWidth=3*K;ctx.fillRect(l,top+70*K,w,h-70*K);ctx.strokeRect(l,top+70*K,w,h-70*K);
+  ctx.fillStyle='#d4ab57';ctx.beginPath();ctx.moveTo(l-20*K,top+72*K);ctx.lineTo(X,top);ctx.lineTo(l+w+20*K,top+72*K);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#0b1430';ctx.font=`700 ${22*K}px ${lang==='ar'?'"El Messiri"':'"Cinzel"'},serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(lang==='ar'?'المعرض':'GALLERY',X,top+48*K);
+  for(const f of [.1,.9]){const cX=l+w*f;ctx.fillStyle='#fff8ec';ctx.fillRect(cX-14*K,top+76*K,28*K,h-76*K);ctx.strokeRect(cX-14*K,top+76*K,28*K,h-76*K)}
+  const dw=150*K,dh=190*K;ctx.fillStyle='#0b1430';ctx.beginPath();ctx.moveTo(X-dw/2,base);ctx.lineTo(X-dw/2,base-dh+dw/2);ctx.arc(X,base-dh+dw/2,dw/2,Math.PI,0);ctx.lineTo(X+dw/2,base);ctx.closePath();ctx.fill();ctx.strokeStyle='#d4ab57';ctx.stroke();
+  ['#1d7fa6','#b3333f','#5b4a8f'].forEach((c,i)=>{const bx=X-48*K+i*34*K,bh=(70+i*8)*K;ctx.fillStyle=c;ctx.fillRect(bx,base-bh-10*K,24*K,bh);ctx.fillStyle='#d4ab57';ctx.fillRect(bx,base-bh-2*K,24*K,3*K)});
+  [[.27,.45],[.73,.45]].forEach(([fx,fy])=>{const px=l+w*fx,py=top+h*fy;ctx.fillStyle='#d4ab57';ctx.fillRect(px-30*K,py-24*K,60*K,48*K);ctx.fillStyle='#9fd6f2';ctx.fillRect(px-22*K,py-16*K,44*K,32*K);ctx.fillStyle='#7cbf5a';ctx.fillRect(px-22*K,py+4*K,44*K,12*K)});
+  ctx.textBaseline='alphabetic';ctx.restore()}
+function drawStopMarkers(){STOPS.forEach((s,i)=>{if(s.done||activeStop===s)return;const X=sx(s.x);if(X<-60||X>W+60)return;
+  const Y=sy(260)+Math.sin(t*3+i)*8;ctx.fillStyle='rgba(255,211,77,.35)';ctx.beginPath();ctx.ellipse(X,GY+4,46*K,9*K,0,0,7);ctx.fill();
+  ctx.fillStyle='#fff8ec';ctx.strokeStyle='#2b2140';ctx.lineWidth=3*K;ctx.beginPath();ctx.arc(X,Y,22*K,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#1f5a3c';ctx.font=`800 ${26*K}px "El Messiri",serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s.end?'★':'!',X,Y+1);ctx.textBaseline='alphabetic'})}
+function drawFx(dt){for(let i=fx.length-1;i>=0;i--){const p=fx[i];p.life-=dt;if(p.life<=0){fx.splice(i,1);continue}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=300*dt;ctx.save();ctx.globalAlpha=Math.min(1,p.life*2);starPath(sx(p.x),sy(p.y),p.r*K);ctx.fillStyle=p.c;ctx.fill();ctx.restore()}}
+function burst(x,y,n=10,c='#ffd34d'){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=120+Math.random()*220;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v+120,life:.6+Math.random()*.5,r:5+Math.random()*6,c})}}
+
+/* ---------- physics ---------- */
+const HW=28;
+function update(dt){
+ if(mode==='play'){
+  const want=(keys.right?1:0)-(keys.left?1:0);P.vx=want*330;if(want)P.face=want;
+  jumpBuf=Math.max(0,jumpBuf-dt);if((keys.jump||jumpBuf>0)&&P.ground){P.vy=1120;P.ground=false;jumpBuf=0;sfx.jump()}
+  let nx=Math.max(60,Math.min(WORLD-60,P.x+P.vx*dt));
+  for(const c of CRATES){if(nx+HW>c.x&&nx-HW<c.x+c.w&&P.y<c.h-4){nx=P.vx>0?c.x-HW:P.vx<0?c.x+c.w+HW:nx}}
+  P.x=nx;P.vy-=2700*dt;let ny=P.y+P.vy*dt,floor=0;
+  for(const c of CRATES){if(P.x+HW>c.x&&P.x-HW<c.x+c.w&&P.y>=c.h-4)floor=Math.max(floor,c.h)}
+  if(ny<=floor){ny=floor;P.vy=0;P.ground=true}else P.ground=false;P.y=ny;
+  P.anim+=dt*(P.vx?1:0);
+  for(const s of STARS)if(!s.got&&Math.abs(s.x-P.x)<46&&Math.abs(s.y-(P.y+90))<90){s.got=true;burst(s.x,s.y,8);sfx.star();hud()}
+  const s=STOPS.find(s=>!s.done&&P.x>=s.x-4);
+  if(s){if(P.x>s.x+40)P.x=s.x+40;if(P.ground)openStop(s)}
+ }
+ // camera
+ const target=Math.max(0,Math.min(WORLD-W/K,(activeStop?activeStop.x:P.x)-W/K*(H<500?.25:.4)));cam+= (target-cam)*Math.min(1,dt*5);
+}
+function render(dt){ctx.setTransform(DPR,0,0,DPR,0,0);drawSky();drawDeco();drawGround();drawGallery();CRATES.forEach(c=>{const X=sx(c.x);if(X>-150&&X<W+50)drawCrate(c)});
+  drawStopMarkers();STARS.forEach(drawStar);
+  if(activeStop){const s=activeStop,fr=s.pose[Math.floor(stopT*s.fps)%s.pose.length];drawSprite(fr,s.x,0,false)}
+  else{let name;if(!P.ground)name='jump';else if(P.vx)name='walk'+(Math.floor(P.anim*14)%10);else{const k=Math.floor(t*4)%6;name='idle'+[0,1,2,3,2,1][k]}
+    const flip=!name.startsWith('idle')&&P.face<0;drawSprite(name,P.x,P.y,flip)}
+  drawFx(dt)}
+
+/* ---------- stops / UI ---------- */
+const $=id=>document.getElementById(id);
+function openStop(s){activeStop=s;stopT=0;mode='stop';P.vx=0;P.x=s.x;keys.left=keys.right=false;sfx.stop();burst(s.x,220,14,'#ffffff');
+  setTimeout(()=>{fillCard();$('card').classList.add('show');$('cardBtn').focus({preventScroll:true})},380)}
+function fillCard(){const s=activeStop;if(!s)return;const L=T[lang];const cl=$('cardLogo');if(s.logo){cl.src=s.logo+'.webp';cl.alt=s.logoAlt;cl.hidden=false}else cl.hidden=true;$('cardTag').textContent=s.tag[lang];$('cardText').textContent=s[lang];$('cardBtn').textContent=s.gallery?L.enter:L.next;const cp=$('cardProj');cp.hidden=!s.projects;if(s.projects)cp.textContent=HSProjects.label();$('cardHint').textContent=L.hint;
+  $('card').dir=L.dir}
+function closeStop(){if(mode!=='stop'||!$('card').classList.contains('show'))return;const s=activeStop;$('card').classList.remove('show');
+  if(s.gallery){openGallery();return}finishStop()}
+function finishStop(){const s=activeStop;s.done=true;hud();
+  if(s.end){mode='end';setTimeout(()=>{sfx.end();burst(s.x,200,30);showEnd()},350);return}
+  activeStop=null;P.x=s.x+6;mode='play'}
+function showEnd(){const L=T[lang];$('e_title').textContent=L.endT;$('e_text').textContent=L.endP(STARS.filter(s=>s.got).length,STARS.length);$('endScreen').hidden=false;$('endScreen').dir=L.dir}
+function hud(){const L=T[lang];$('starN').textContent=STARS.filter(s=>s.got).length;$('starT').textContent=STARS.length;
+  $('zoneName').textContent=L.zones[zoneAt(P.x)];$('trackFill').style.width=(P.x/WORLD*100)+'%';
+  document.querySelectorAll('#track em').forEach((e,i)=>e.classList.toggle('on',!!STOPS[i].done))}
+function applyLang(){const L=T[lang];$('t_title').innerHTML=L.title;$('t_sub').textContent=L.sub;$('t_keys').innerHTML=L.keys;
+  $('startBtn').textContent=L.start;$('worksLink').textContent=L.works;$('againBtn').textContent=L.again;
+  ['startScreen','endScreen'].forEach(id=>$(id).dir=L.dir);fillCard();if(!$('endScreen').hidden)showEnd();hud()}
+
+/* ---------- Nahdet Misr gallery ----------
+   To add a book: copy one object below. scenes = images in works/nahda/<id>/,
+   each scene = [image, caption, the idea behind it]. */
+const NAHDA=[
+ {id:'line-plot',color:'#1d7fa6',
+  kind:{en:'Maths · Primary · Storyline',ar:'رياضيات · ابتدائي · Storyline'},
+  title:{en:'Creating a Line Plot',ar:'إنشاء التمثيل بالنقاط'},
+  story:{en:'My idea from start to finish. Instead of explaining line plots directly, I placed the lesson in a real situation: the turtle king tracks his workouts in his gym under the sea. The explanation is told as a story, and learners step in at decision points to choose and see where their choice leads. Then I built it myself in Articulate Storyline and added the sound effects that give each scene its life.',
+         ar:'الفكرة والتسلسل من أولهم لآخرهم بتوعي. بدل ما أشرح الـ Line Plot بشكل مباشر، حطيت الدرس في موقف حقيقي: الملك السلحفاة بيسجّل تمارينه في الجيم بتاعه تحت البحر. الشرح ماشي بأسلوب الحكاية، والمتعلّم بيتدخّل في لحظات القرار: يختار، ويشوف اختياره هيوصّله لفين. وبعدين نفّذته بنفسي على Articulate Storyline، وحطيت المؤثرات الصوتية اللي بتدي كل مشهد روحه.'},
+  points:{en:['My role: idea, sequence, storytelling, the Storyline build and sound design','Indirect teaching: the concept lives inside a real situation','Decision points: learners choose, then see the result','Built step by step: title, number line, label, key, then the points'],
+          ar:['دوري: الفكرة، والتسلسل، والحكي (Storytelling)، والتنفيذ على Storyline، والمؤثرات الصوتية','شرح غير مباشر: المفهوم عايش جوّه موقف حقيقي','لحظات قرار (Decision points): المتعلّم بيختار، وبعدين يشوف النتيجة','بيتبني جزء جزء: العنوان، وخط الأعداد، والتسمية، والمفتاح، وبعدين النقاط']},
+  scenes:[
+   ['s1',{en:'The underwater gym',ar:'الجيم اللي تحت البحر'},{en:'A playful world first: the lesson opens on a gym under the sea, so maths starts as a story.',ar:'عالم مرح الأول: الدرس بيبدأ في جيم تحت البحر، فالرياضيات تبدأ كحكاية.'}],
+   ['s2',{en:'Meet the turtle king',ar:'تعالوا نتعرّف على الملك السلحفاة'},{en:'A character with a goal: the turtle king tracks his workouts, which gives the data a reason to exist.',ar:'شخصية عندها هدف: الملك السلحفاة بيسجّل تمارينه، فبقى للأرقام سبب.'}],
+   ['s3',{en:'Which table fits?',ar:'أنهي جدول ينفع؟'},{en:'Think before drawing: learners compare two tables and pick the one a line plot can show.',ar:'فكّر قبل ما ترسم: المتعلّم بيقارن جدولين ويختار اللي ينفع يترسم Line Plot.'}],
+   ['s4',{en:'Numerical data',ar:'بيانات عددية'},{en:'Instant feedback names the idea: line plots are for numerical data.',ar:'تغذية راجعة فورية بتسمّي الفكرة: الـ Line Plot للبيانات العددية.'}],
+   ['s5',{en:'Step 1: the title',ar:'الخطوة الأولى: العنوان'},{en:'One step at a time: the title comes first and tells us what the plot is about.',ar:'خطوة واحدة كل مرة: العنوان الأول، وبيقول الرسم بيتكلّم عن إيه.'}],
+   ['s6',{en:'Step 2: the number line',ar:'الخطوة التانية: خط الأعداد'},{en:'The number line is built from the table, so learners see where every number comes from.',ar:'خط الأعداد بيتبني من الجدول، فالمتعلّم شايف كل رقم جاي منين.'}],
+   ['s7',{en:'Step 3: label and key',ar:'الخطوة التالتة: التسمية والمفتاح'},{en:'Label and key: one ✖ equals one exercise, a small rule that makes the whole plot readable.',ar:'التسمية والمفتاح: كل ✖ = تمرين واحد، قاعدة صغيرة بتخلّي الرسم كله مفهوم.'}],
+   ['s8',{en:'Plotting the points',ar:'بنحط النقاط'},{en:'The row being plotted lights up in the table, linking each mark to its number.',ar:'الصف اللي بنرسمه بينوّر في الجدول، فكل علامة مربوطة برقمها.'}],
+   ['s9',{en:'The finished line plot',ar:'الـ Line Plot خلص'},{en:'The payoff: the full plot next to its table, ready for questions.',ar:'النتيجة: الرسم كامل جنب جدوله، وجاهز للأسئلة.'}]]},
+ /* Grade 1 Maths: her lesson explanation, storyboard, Storyline build and sound effects.
+    Every activity grows out of the explanation and carries its story on. */
+ {id:'number-zero',color:'#2f7fd6',
+  kind:{en:'Maths · Grade 1 · Storyline',ar:'رياضيات · أولى ابتدائي · Storyline'},
+  title:{en:'Number Zero',ar:'العدد صفر'},
+  story:{en:'Zero is a superhero. When fire breaks out in the town, Hero Zero flies in to help the puppies and put the fire out, and every activity is a step in the rescue.',
+         ar:'الصفر بطل خارق. لما الحريقة بتولّع في المدينة، البطل صفر بيطير يساعد الكلاب الصغيرة ويطفي النار، وكل نشاط خطوة في عملية الإنقاذ.'},
+  points:{en:['My role: the lesson explanation, storyboard, Articulate Storyline build and sound effects','Every activity grows out of the explanation and carries the story on','A character children remember: zero as a hero, not as "nothing"'],
+          ar:['دوري: شرح الدرس، والـ Storyboard، والتنفيذ على Articulate Storyline، والمؤثرات الصوتية','كل نشاط طالع من الشرح وبيكمّل قصته','شخصية الأطفال بيفتكروها: الصفر بطل، مش «ولا حاجة»']},
+  scenes:[
+   ['s1',{en:'Meet Hero Zero',ar:'تعالوا نتعرّف على البطل صفر'},{en:'The number itself is the main character, so the concept has a face from the first second.',ar:'الرقم نفسه هو البطل، فالمفهوم ليه وش من أول ثانية.'}],
+   ['s2',{en:'To the rescue',ar:'في الطريق للإنقاذ'},{en:'A mission starts: the story gives children a reason to follow every step.',ar:'المهمة بتبدأ: الحكاية بتدي الطفل سبب إنه يتابع كل خطوة.'}],
+   ['s3',{en:'Fire in the town',ar:'حريقة في المدينة'},{en:'A problem to solve: the puppies need help, and children want to help them.',ar:'مشكلة لازم تتحل: الكلاب الصغيرة محتاجة مساعدة، والأطفال عايزين يساعدوا.'}],
+   ['s4',{en:'Choose the correct number',ar:'اختار الرقم الصح'},{en:'The activity is part of the rescue: counting the puppies is how Zero saves them.',ar:'النشاط جزء من الإنقاذ: عدّ الكلاب هو الطريقة اللي الصفر بينقذهم بيها.'}],
+   ['s5',{en:'Putting out the fire',ar:'إطفاء النار'},{en:'The story keeps going between activities, so practice never feels like a break from the lesson.',ar:'الحكاية مكمّلة بين الأنشطة، فالتدريب عمره ما يحس إنه منفصل عن الدرس.'}],
+   ['s6',{en:'Mission complete',ar:'المهمة خلصت'},{en:'A calm ending after the rescue closes the story the lesson opened.',ar:'نهاية هادية بعد الإنقاذ بتقفل الحكاية اللي الدرس فتحها.'}]]},
+ {id:'bar-graph',color:'#8e44c4',
+  kind:{en:'Maths · Grade 1 · Storyline',ar:'رياضيات · أولى ابتدائي · Storyline'},
+  title:{en:'Representing Data by Bar Graph',ar:'تمثيل البيانات بالأعمدة'},
+  story:{en:'An octopus sorts donations into boxes: hats, socks, gloves and shoes. Children turn her table of numbers into a bar graph, building each bar themselves until the chart tells the whole story.',
+         ar:'أخطبوطة بترتّب التبرعات في صناديق: طواقي، وشرابات، وجوانتيات، وجزم. الأطفال بيحوّلوا جدول الأرقام بتاعها لرسم بالأعمدة، وبيبنوا كل عمود بإيديهم لحد ما الرسم يحكي الحكاية كلها.'},
+  points:{en:['My role: the lesson explanation, storyboard, Articulate Storyline build and sound effects','Data from a real situation: donations children can picture','Children build the bars themselves, then check them against the table'],
+          ar:['دوري: شرح الدرس، والـ Storyboard، والتنفيذ على Articulate Storyline، والمؤثرات الصوتية','بيانات من موقف حقيقي: تبرعات الطفل يقدر يتخيلها','الطفل بيبني الأعمدة بنفسه، وبعدين يراجعها على الجدول']},
+  scenes:[
+   ['s1',{en:'Sorting the donations',ar:'ترتيب التبرعات'},{en:'The data starts as real things in boxes, before it becomes numbers.',ar:'البيانات بتبدأ حاجات حقيقية في صناديق، قبل ما تبقى أرقام.'}],
+   ['s2',{en:'From table to graph',ar:'من الجدول للرسم'},{en:'Table and graph side by side, so every bar has a number to match.',ar:'الجدول والرسم جنب بعض، فكل عمود ليه رقم يطابقه.'}],
+   ['s3',{en:'Building a bar',ar:'بناء عمود'},{en:'The child raises the bar with their own hand, then checks it: learning by doing.',ar:'الطفل بيطلّع العمود بإيده، وبعدين يراجعه: تعلّم بالعمل.'}]]},
+ {id:'ordering-99',color:'#d1495b',
+  kind:{en:'Maths · Grade 1 · Storyline',ar:'رياضيات · أولى ابتدائي · Storyline'},
+  title:{en:'Ordering Numbers up to 99',ar:'ترتيب الأعداد حتى 99'},
+  story:{en:'A day at Grandma Sheep’s cosy house. From the bedroom to the kitchen, children compare numbers and pick the right symbol to help her along the way.',
+         ar:'يوم في بيت الجدة النعجة الدافي. من أوضة النوم للمطبخ، الأطفال بيقارنوا الأعداد ويختاروا العلامة الصح عشان يساعدوها طول الطريق.'},
+  points:{en:['My role: the lesson explanation, storyboard, Articulate Storyline build and sound effects','Numbers live inside a warm everyday story','Children drag the right symbol (>, <, =) between the two numbers'],
+          ar:['دوري: شرح الدرس، والـ Storyboard، والتنفيذ على Articulate Storyline، والمؤثرات الصوتية','الأعداد عايشة جوّه حكاية يومية دافية','الطفل بيسحب العلامة الصح (> أو < أو =) بين العددين']},
+  scenes:[
+   ['s1',{en:'Welcome to the village',ar:'أهلًا بيكم في القرية'},{en:'A friendly world and its characters open the lesson.',ar:'عالم ودود وشخصياته بيفتحوا الدرس.'}],
+   ['s2',{en:'Grandma wakes up',ar:'الجدة صحيت'},{en:'The day begins: the story sets a goal before any number appears.',ar:'اليوم بيبدأ: الحكاية بتحدد هدف قبل ما أي رقم يظهر.'}],
+   ['s3',{en:'In the kitchen',ar:'في المطبخ'},{en:'Everyday places make the numbers feel familiar.',ar:'أماكن من الحياة اليومية بتخلّي الأعداد مألوفة.'}],
+   ['s4',{en:'Compare and choose',ar:'قارن واختار'},{en:'15 or 11? The child drags the symbol into the basket and helps Grandma.',ar:'15 ولا 11؟ الطفل بيسحب العلامة للسلة ويساعد الجدة.'}]]}
+];
+let galBook=-1,scnI=0,scnTimer=0;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildHall(){const L=T[lang],h=$('ghall');h.innerHTML='';
+  NAHDA.forEach((b,i)=>{const el=document.createElement('button');el.className='gbook';el.type='button';el.style.setProperty('--c',b.color);
+   el.setAttribute('aria-label',b.title[lang]);
+   el.innerHTML=`<span class="pg"></span><span class="fc"><span class="in"><span class="k">${esc(b.kind[lang])}</span><span class="w"><img src="works/nahda/${b.id}/${b.scenes[0][0]}.webp" alt=""></span><h3>${esc(b.title[lang])}</h3></span></span><span class="ped"></span>`;
+   el.onclick=()=>openBookG(i);h.appendChild(el)});
+  const soon=document.createElement('div');soon.className='gbook soon';soon.innerHTML=`<span class="fc"><span class="in"><span class="k">✦</span><h3 style="font-size:17px">${esc(L.soon)}</h3></span></span><span class="ped"></span>`;h.appendChild(soon)}
+function openGallery(){mode='gallery';const L=T[lang];$('gal').hidden=false;$('gal').dir=L.dir;$('galT').textContent=L.galT;$('galSub').textContent=L.galSub;
+  $('galBack').textContent=L.back;$('spread').hidden=true;$('ghall').hidden=false;galBook=-1;buildHall();$('galBack').focus({preventScroll:true})}
+function openBookG(i){galBook=i;const b=NAHDA[i],L=T[lang];$('ghall').hidden=true;const sp=$('spread');sp.hidden=false;
+  sp.innerHTML=`<div class="lp"><span class="k">${esc(b.kind[lang])}</span><h3>${esc(b.title[lang])}</h3><p>${esc(b.story[lang])}</p>
+   <ul>${b.points[lang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="acts"><button class="gbtn" id="gBackHall">${esc(L.close)}</button></div></div>
+   <div class="rp"><div class="scn" aria-label="${esc(L.scenes)}">${b.scenes.map((c,k)=>`<img src="works/nahda/${b.id}/${c[0]}.webp" alt="${esc(c[1][lang])}" ${k?'loading="lazy"':''}>`).join('')}<span class="cap" id="gCap"></span></div>
+   <div class="idea"><button class="arr" id="gPrev" type="button" aria-label="‹">‹</button><p id="gIdea" aria-live="polite"></p><button class="arr" id="gNext" type="button" aria-label="›">›</button></div><div class="dots">${b.scenes.map((c,k)=>`<button type="button" aria-label="${k+1}"></button>`).join('')}</div></div>`;
+  sp.querySelectorAll('.dots button').forEach((d,k)=>d.onclick=()=>{showScene(k);restartScenes()});
+  $('gBackHall').onclick=()=>{stopScenes();$('spread').hidden=true;$('ghall').hidden=false;galBook=-1};
+  const rtl=T[lang].dir==='rtl';$('gPrev').textContent=rtl?'›':'‹';$('gNext').textContent=rtl?'‹':'›';$('gPrev').onclick=()=>{showScene(scnI-1);restartScenes()};$('gNext').onclick=()=>{showScene(scnI+1);restartScenes()};$('gPrev').setAttribute('aria-label',rtl?'السابق':'Previous');$('gNext').setAttribute('aria-label',rtl?'التالي':'Next');
+  showScene(0);restartScenes();sp.scrollIntoView({block:'nearest'})}
+function showScene(k){const b=NAHDA[galBook];if(!b)return;scnI=(k+b.scenes.length)%b.scenes.length;
+  document.querySelectorAll('.scn img').forEach((im,j)=>im.classList.toggle('on',j===scnI));
+  document.querySelectorAll('.dots button').forEach((d,j)=>d.classList.toggle('on',j===scnI));$('gCap').textContent=(scnI+1)+' / '+b.scenes.length+' · '+b.scenes[scnI][1][lang];$('gIdea').textContent=b.scenes[scnI][2][lang]}
+function stopScenes(){clearInterval(scnTimer)}
+function restartScenes(){stopScenes();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)scnTimer=setInterval(()=>showScene(scnI+1),6500)}
+function closeGallery(){stopScenes();$('gal').hidden=true;mode='stop';finishStop()}
+$('galBack').onclick=closeGallery;
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mode==='gallery'){if(galBook>=0)$('gBackHall').click();else closeGallery()}});
+STOPS.forEach(s=>{const e=document.createElement('em');e.style.left=(s.x/WORLD*100)+'%';$('track').appendChild(e)});
+
+function start(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  $('startScreen').hidden=true;mode='play';sfx.stop()}
+function reset(){STARS.forEach(s=>s.got=false);STOPS.forEach(s=>s.done=false);Object.assign(P,{x:150,y:0,vx:0,vy:0,ground:true,face:1});activeStop=null;cam=0;
+  $('endScreen').hidden=true;mode='play';hud()}
+$('cardProj').onclick=()=>{const s=activeStop;if(s&&s.projects)HSProjects.open(s.projects)};$('startBtn').onclick=start;$('againBtn').onclick=reset;$('cardBtn').onclick=closeStop;
+addEventListener('hslang',e=>{lang=e.detail;applyLang();if(!$('gal').hidden){const i=galBook;openGallery();if(i>=0)openBookG(i)}});
+$('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'×':'♪'};
+
+const KEYMAP={ArrowRight:'right',KeyD:'right',ArrowLeft:'left',KeyA:'left',ArrowUp:'jump',Space:'jump',KeyW:'jump'};
+addEventListener('keydown',e=>{if(mode==='intro'&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();start();return}
+  if(window.HSProjects&&HSProjects.isOpen())return;
+  if(mode==='stop'&&(e.code==='Enter'||e.code==='Space'||e.code==='ArrowRight'||e.code==='ArrowLeft')){e.preventDefault();closeStop();return}
+  const k=KEYMAP[e.code];if(k){if(k==='jump'&&!e.repeat)jumpBuf=.18;keys[k]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)keys[k]=false});
+document.querySelectorAll('.pad').forEach(b=>{const k=b.dataset.k;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='stop'){closeStop();return}if(k==='jump')jumpBuf=.18;keys[k]=true;b.setPointerCapture&&b.setPointerCapture(e.pointerId)});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+addEventListener('blur',()=>{keys.left=keys.right=keys.jump=false});
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(activeStop)stopT+=dt;update(dt);render(dt);if(mode==='play')hud();requestAnimationFrame(loop)}
+Promise.all([...NAMES.map(load),document.fonts.load('700 20px "El Messiri"').catch(()=>{})]).then(()=>{applyLang();requestAnimationFrame(loop)});
+})();
+</script>
+</body>
+</html>

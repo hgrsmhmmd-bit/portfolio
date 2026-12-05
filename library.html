@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hager's Library · Projects by Hager Sameh</title>
+<meta name="description" content="Six interactive projects by instructional designer Hager Sameh: an October 1973 discovery game, an AI prompt builder, a musical name piano, a remote-team dashboard and more. Each project is a storybook with a full case study.">
+<link rel="canonical" href="https://hgrsmhmmd-bit.github.io/library.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hager Sameh">
+<meta property="og:title" content="Hager's Library · Projects by Hager Sameh"><meta property="og:description" content="Six interactive projects by instructional designer Hager Sameh: an October 1973 discovery game, an AI prompt builder, a musical name piano, a remote-team dashboard and more. Each project is a storybook with a full case study.">
+<meta property="og:image" content="https://hgrsmhmmd-bit.github.io/og.jpg"><meta property="og:url" content="https://hgrsmhmmd-bit.github.io/library.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Hager's Library", "url": "https://hgrsmhmmd-bit.github.io/library.html", "author": {"@id": "https://hgrsmhmmd-bit.github.io/#hager", "@type": "Person", "name": "Hager Sameh"}, "hasPart": [{"@type": "CreativeWork", "name": "Obour El Nasr", "url": "https://hgrsmhmmd-bit.github.io/case/obour.html"}, {"@type": "CreativeWork", "name": "HR Wish Goal", "url": "https://hgrsmhmmd-bit.github.io/case/hr.html"}, {"@type": "CreativeWork", "name": "Dear AI… Understand Me", "url": "https://hgrsmhmmd-bit.github.io/case/dearai.html"}, {"@type": "CreativeWork", "name": "Musical Alphabet Piano", "url": "https://hgrsmhmmd-bit.github.io/case/piano.html"}, {"@type": "CreativeWork", "name": "Work Rooms", "url": "https://hgrsmhmmd-bit.github.io/case/rooms.html"}, {"@type": "CreativeWork", "name": "A Small Question", "url": "https://hgrsmhmmd-bit.github.io/case/work.html"}, {"@type": "CreativeWork", "name": "FlowCash", "url": "https://hgrsmhmmd-bit.github.io/case/flowcash.html"}, {"@type": "CreativeWork", "name": "Color Quest in Jelly Kingdom", "url": "https://hgrsmhmmd-bit.github.io/case/colorquest.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,600&family=Cinzel:wght@500;700&family=Sora:wght@300;400;600&family=Readex+Pro:wght@300;500&display=swap">
+<style>
+/* Layout: a night-sky reading room. One shelf of books; a chosen book opens to a two-page spread
+   (disc on the left, story on the right); the disc plays the work on a full screen. */
+:root{
+  --night:#060b1a;
+  --ink:#eef1f8;
+  --mist:#9aa7c2;
+  --gold:#d4ab57;
+  --gold-deep:#8a6a2a;
+  --rose:#b3333f;
+  --paper:#f3ead6;
+  --paper-ink:#2a2230;
+  --display:"Bodoni Moda", Didot, Georgia, serif;
+  --caps:"Cinzel", "Trajan Pro", Georgia, serif;
+  --body:"Sora", "Segoe UI", system-ui, sans-serif;
+  --ar:"Readex Pro", Tahoma, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--ink)}
+body{font-family:var(--body);font-size:16px;line-height:1.6;min-height:100svh;overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent),
+   radial-gradient(1.5px 1.5px at 38% 30%,#fff7 50%,transparent),radial-gradient(1px 1px at 88% 40%,#fff5 50%,transparent),
+   radial-gradient(1px 1px at 22% 62%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 60% 70%,#fff6 50%,transparent),
+   radial-gradient(1px 1px at 92% 82%,#fff4 50%,transparent),radial-gradient(1px 1px at 6% 88%,#fff5 50%,transparent),
+   radial-gradient(90% 70% at 50% 30%,#13204a 0%,var(--night) 70%)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+html[lang=ar] body{font-family:var(--ar)}
+html[lang=ar] .hall h1,html[lang=ar] .story h3,html[lang=ar] .cover-in h2{font-family:var(--ar);font-style:normal;font-weight:600}
+html[lang=ar] .hall .eyebrow,html[lang=ar] .story .kind,html[lang=ar] .story h4,html[lang=ar] .cover-in .kind,html[lang=ar] .open-hint,html[lang=ar] .disc-cap,html[lang=ar] .count{font-family:var(--ar);letter-spacing:0;font-size:13px}
+html[lang=ar] .story .drop::first-letter{float:none;font-size:inherit;padding:0;color:inherit}
+html[lang=ar] .story{direction:rtl;text-align:right}
+.top{padding-top:22px!important}
+.cases{max-width:820px;margin:70px auto 0}
+.cases h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:32px;text-align:center;margin:0 0 18px}
+.cases ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cases a{display:grid;gap:2px;padding:14px 18px;border:1px solid #d4ab5733;border-radius:14px;background:#0b1430b3;text-decoration:none;color:var(--mist);font-size:14px;transition:border-color .25s}
+.cases a:hover{border-color:var(--gold)}
+.cases b{color:var(--ink);font-size:18px;font-weight:600}
+/* ---------- view switch (shelf / covers) ---------- */
+.viewtog{display:inline-flex;margin:22px auto 0;padding:4px;border-radius:999px;border:1.5px solid var(--gold);background:#0a1230cc;box-shadow:0 0 18px rgba(212,171,87,.18)}
+.viewtog button{display:flex;align-items:center;gap:8px;border:0;background:none;color:#e9dcc0;cursor:pointer;padding:8px 16px 8px 12px;border-radius:999px;font-size:14px;transition:background .3s,color .3s}
+.viewtog button svg{width:34px;height:27px}
+.viewtog button[aria-checked=true]{background:linear-gradient(180deg,#f3d58e,#c79a3e);color:#1b1640;font-weight:600;box-shadow:inset 0 1px 0 #fff8,0 4px 12px -4px #000}
+.viewtog button[aria-checked=true]::before{content:"✦";font-size:12px;margin-inline-end:-2px}
+.viewtog button:not([aria-checked=true]):hover{background:#d4ab571a}
+body.v-covers .shelf,body.v-covers .plank,body.v-covers .shelf-note,body:not(.v-covers) .covers{display:none}
+/* ---------- covers view ---------- */
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:34px 26px;padding:10px 6px 0}
+.cv{position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:1400px;aspect-ratio:3/4.3;text-align:center}
+.cv .pages{position:absolute;inset:3% 2% 3% 4%;border-radius:3px 6px 6px 3px;background:
+  repeating-linear-gradient(90deg,#efe4c8 0 2px,#e2d4b0 2px 3px);box-shadow:inset 0 0 10px #0003}
+.cv .pages::after{content:"";position:absolute;inset:8% 10%;background:linear-gradient(#2a223022,#2a223022) 0 0/100% 1px repeat-y;background-size:100% 12px;opacity:.5}
+.cv .front{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:var(--c);transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s;box-shadow:0 18px 30px -12px #000c,inset 6px 0 10px -4px #0008;overflow:hidden;
+  background-image:radial-gradient(120% 80% at 50% 15%,#ffffff26,transparent 60%),linear-gradient(90deg,#0006,transparent 9%)}
+html[lang=ar] .cv .front{transform-origin:right center;border-radius:10px 4px 4px 10px}
+.cv .front .fr{position:absolute;inset:9px;border:1.5px solid var(--gold);border-radius:4px}
+.cv .front .fr::after{content:"";position:absolute;inset:4px;border:1px solid #d4ab5788;border-radius:2px}
+.cv .in{position:absolute;inset:22px 18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cv .k{font-family:var(--caps);font-size:9.5px;letter-spacing:.24em;color:var(--gold)}
+html[lang=ar] .cv .k{font-family:var(--ar);letter-spacing:0;font-size:12px}
+.cv .w{width:74%;aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 0 0 4px #0003}
+.cv .w img,.cv .w svg{width:100%;height:100%;object-fit:cover;display:block}
+.cv h3{margin:auto 0 4px;font-family:var(--display);font-style:italic;font-weight:600;font-size:22px;line-height:1.05;color:#fbf3dc;text-shadow:0 2px 0 #0006;text-wrap:balance}
+html[lang=ar] .cv h3{font-family:"Aref Ruqaa",serif;font-style:normal;font-size:24px}
+.cv .star{position:absolute;top:12px;inset-inline-end:14px;color:var(--gold);font-size:13px}
+.cv:hover .front,.cv:focus-visible .front{transform:rotateY(-32deg);box-shadow:24px 22px 40px -14px #000e,inset 6px 0 10px -4px #0008}
+html[lang=ar] .cv:hover .front,html[lang=ar] .cv:focus-visible .front{transform:rotateY(32deg)}
+.cv:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
+.cv .peek{position:absolute;inset:auto 8% 10% 30%;font-family:var(--display);font-style:italic;color:#6b4d1d;font-size:13px;opacity:0;transition:opacity .5s .15s;text-align:start}
+html[lang=ar] .cv .peek{inset:auto 30% 10% 8%;font-family:var(--ar);font-style:normal}
+.cv:hover .peek{opacity:1}
+@media (max-width:760px){.covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.cv h3{font-size:15px}html[lang=ar] .cv h3{font-size:18px}.cv .in{inset:16px 12px}}
+@media (prefers-reduced-motion:reduce){.cv .front{transition:none}}
+/* ---------- HEADER ---------- */
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px clamp(16px,5vw,56px)}
+.back{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);text-decoration:none}
+.back:hover{color:var(--gold)}
+.count{font-family:var(--caps);font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.hall{position:relative;z-index:1;text-align:center;padding:2vh 16px 0}
+.hall .eyebrow{font-family:var(--caps);font-size:12px;letter-spacing:.4em;color:var(--gold)}
+.hall h1{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(44px,7vw,96px);line-height:1;margin:.15em 0 .1em}
+.hall p{margin:0 auto;max-width:46ch;color:var(--mist)}
+
+/* ---------- SHELF ---------- */
+.room{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:6vh clamp(16px,5vw,56px) 200px}
+.shelf{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px 14px;
+  padding:0 24px;min-height:300px}
+.plank{height:22px;margin:0 -8px;border-radius:3px;
+  background:linear-gradient(#a57c35,#6b4d1d 55%,#3e2a0e);box-shadow:0 18px 40px -10px #000c, inset 0 1px 0 #f0cf8a88}
+.book{--c:#174c4a;--h:270px;position:relative;width:74px;height:var(--h);border:0;padding:0;cursor:pointer;
+  background:transparent;transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:bottom center}
+.book .spine{position:absolute;inset:0;border-radius:4px 4px 2px 2px;
+  background:
+    linear-gradient(90deg,#0006,transparent 18%,#ffffff1a 48%,transparent 60%,#0005),
+    var(--c);
+  box-shadow:inset 0 0 0 1px #0004, 0 10px 20px -6px #000b;display:flex;flex-direction:column;align-items:center;
+  justify-content:space-between;padding:14px 0}
+.book .band{width:100%;height:8px;border-block:1px solid var(--gold);opacity:.9}
+.book .t{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--caps);font-weight:700;font-size:14px;
+  letter-spacing:.06em;color:var(--gold);text-shadow:0 1px 0 #0008;white-space:nowrap;max-height:calc(var(--h) - 70px);overflow:hidden}
+.book .orn{width:22px;height:22px;color:var(--gold)}
+.book:hover,.book:focus-visible{transform:translateY(-16px) rotate(-2deg)}
+.book:hover .spine,.book:focus-visible .spine{box-shadow:inset 0 0 0 1px #0004,0 0 28px -4px #d4ab5788,0 18px 26px -8px #000c}
+.book.add{--c:transparent;cursor:default}
+.book.add .spine{background:transparent;border:1.5px dashed #d4ab5766;box-shadow:none;justify-content:center}
+.book.add .t{color:#d4ab5799;font-size:12px}
+.book.add:hover{transform:none}
+.shelf-note{text-align:center;color:var(--mist);font-size:13px;margin-top:18px}
+
+/* ---------- OPEN BOOK ---------- */
+.stage{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;
+  background:radial-gradient(80% 70% at 50% 45%,#0b1640ee,#03060fef);opacity:0;pointer-events:none;transition:opacity .45s}
+.stage.on{opacity:1;pointer-events:auto}
+.x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:5;width:44px;height:44px;border-radius:50%;
+  border:1px solid #d4ab5766;background:#0a1230cc;cursor:pointer;font-size:20px;line-height:1}
+.x:hover{border-color:var(--gold)}
+
+.book3d{--w:min(44vw,520px);--hgt:min(80svh,calc(var(--w)*1.36));position:relative;width:calc(var(--w)*2);height:var(--hgt);
+  perspective:2400px;transform:translateX(calc(var(--w)*-0.5)) scale(.6);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stage.on .book3d{transform:translateX(calc(var(--w)*-0.5)) scale(1)}
+.stage.open .book3d{transform:translateX(0) scale(1)}
+.page{position:absolute;top:0;width:var(--w);height:100%;border-radius:6px;overflow:hidden}
+.page.left-m{display:none}
+.page.right{right:0;background:var(--paper);color:var(--paper-ink);box-shadow:0 30px 60px -20px #000e;
+  background-image:linear-gradient(90deg,#00000022,transparent 7%),radial-gradient(120% 90% at 70% 30%,#fffaf0,var(--paper))}
+.cover{position:absolute;top:0;right:0;width:var(--w);height:100%;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform 1.1s cubic-bezier(.45,.05,.2,1);z-index:3;cursor:pointer}
+.stage.open .cover{transform:rotateY(-180deg);cursor:default}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;overflow:hidden}
+.front{background:var(--c,#174c4a);box-shadow:0 30px 60px -20px #000e;
+  background-image:radial-gradient(120% 80% at 50% 20%,#ffffff22,transparent 60%),linear-gradient(90deg,#0005,transparent 8%)}
+.back-face{transform:rotateY(180deg);background:#0d1534;
+  background-image:radial-gradient(90% 70% at 50% 45%,#1b2a66,#0a1028);box-shadow:0 30px 60px -20px #000e}
+
+/* ornate gold frame shared by cover and inner left page */
+.frame{position:absolute;inset:14px;border:2px solid var(--gold);border-radius:4px;pointer-events:none}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid #d4ab5799;border-radius:2px}
+.corner{position:absolute;width:64px;height:64px;color:var(--gold)}
+.corner.tl{top:6px;left:6px}.corner.tr{top:6px;right:6px;transform:scaleX(-1)}
+.corner.bl{bottom:6px;left:6px;transform:scaleY(-1)}.corner.br{bottom:6px;right:6px;transform:scale(-1)}
+
+.cover-in{position:absolute;inset:44px 38px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.cover-in .kind{font-family:var(--caps);font-size:11px;letter-spacing:.32em;color:var(--gold)}
+.cover-in h2{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1;margin:0;
+  color:#fbf3dc;text-shadow:0 2px 0 #0006;text-wrap:balance}
+.arch{width:78%;aspect-ratio:4/5;max-height:46%;border-radius:999px 999px 10px 10px;overflow:hidden;
+  border:2px solid var(--gold);box-shadow:0 0 0 5px #0003,0 0 30px #d4ab5733}
+.arch svg,.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto}
+.tools span{font-size:11px;letter-spacing:.06em;padding:3px 10px;border:1px solid #d4ab5799;border-radius:999px;color:#f6e6bf;background:#0003}
+.open-hint{font-family:var(--caps);font-size:11px;letter-spacing:.3em;color:#f6e6bfcc;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* left page: the disc */
+.disc-page{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;padding:40px}
+.disc{position:relative;width:min(78%,360px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:conic-gradient(from 0deg,#c9ccd6,#f4f6ff,#b9a6d8,#9fd8e8,#f7e7b4,#c9ccd6,#f4f6ff,#c9ccd6);
+  box-shadow:0 20px 50px -12px #000d,0 0 0 1px #fff4 inset;transition:transform .4s}
+.disc:hover{transform:scale(1.03) rotate(8deg)}
+.label{position:absolute;inset:7%;border-radius:50%;overflow:hidden;
+  -webkit-mask:radial-gradient(circle,transparent 0 10.5%,#000 11%);mask:radial-gradient(circle,transparent 0 10.5%,#000 11%)}
+.label svg,.label img{width:100%;height:100%;object-fit:cover;display:block}
+.label::after{content:"";position:absolute;inset:0;background:conic-gradient(from 210deg,transparent,#ffffff33 8%,transparent 16%,transparent 55%,#ffffff22 62%,transparent 70%)}
+.hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle,var(--night) 0 33%,#e8ebf3 35% 60%,#c3c7d3 62%);
+  box-shadow:0 0 0 1px #0003}
+.disc-cap{font-family:var(--caps);font-size:11px;letter-spacing:.3em;color:var(--gold);text-align:center}
+.disc.spin{animation:spin 1.3s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes spin{to{transform:rotate(1440deg) scale(1.08);filter:drop-shadow(0 0 40px #fff6e0)}}
+
+/* right page: the story */
+.story{position:absolute;inset:0;padding:clamp(28px,4vw,52px) clamp(24px,3.6vw,48px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.story .kind{font-family:var(--caps);font-size:11px;letter-spacing:.3em;color:var(--rose)}
+.story h3{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+.story h4{font-family:var(--caps);font-size:12px;letter-spacing:.22em;margin:8px 0 0;color:var(--gold-deep)}
+.story p{margin:0;font-size:15px;line-height:1.7;max-width:60ch}
+.story .drop::first-letter{float:left;font-family:var(--display);font-size:3.4em;line-height:.9;padding:4px 8px 0 0;color:var(--rose)}
+.story .tools span{color:var(--paper-ink);border-color:#8a6a2a88;background:#8a6a2a14}
+.story .tools{justify-content:flex-start;margin-top:0}
+.pageno{margin-top:auto;font-family:var(--display);font-style:italic;color:#8a6a2a;text-align:center;font-size:14px}
+
+/* ---------- THE SCREEN (the work itself) ---------- */
+.screen{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:clamp(16px,4vw,48px);
+  background:#02040bf2;opacity:0;pointer-events:none;transition:opacity .5s}
+.screen.on{opacity:1;pointer-events:auto}
+.tv{width:min(1100px,100%);display:grid;gap:16px;transform:scale(.85);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.screen.on .tv{transform:none}
+.glass{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid var(--gold);
+  box-shadow:0 0 0 8px #0a1230,0 0 80px #d4ab5733;background:#000}
+.glass svg,.glass img,.glass video{width:100%;height:100%;object-fit:cover;display:block}
+.glass .flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#fff6e0 30%,transparent 70%);
+  animation:flash .8s ease-out forwards;pointer-events:none}
+@keyframes flash{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(2)}}
+.tv-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.tv-bar h3{margin:0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(22px,2.6vw,32px)}
+.tv-bar p{margin:0;color:var(--mist);font-size:14px;max-width:70ch}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);text-decoration:none;font-size:14px;cursor:pointer}
+.btn:hover{background:#d4ab571a}
+.example{font-size:12px;color:var(--mist);border:1px dashed #9aa7c266;border-radius:8px;padding:6px 10px}
+
+/* ---------- STICKER MASCOT ---------- */
+body.playing .mascot{opacity:0;pointer-events:none}
+.mascot{transition:opacity .4s;position:fixed;left:clamp(10px,2vw,28px);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:flex;align-items:flex-end;gap:10px;pointer-events:none;max-width:calc(100vw - 20px)}
+.sticker{width:clamp(92px,10vw,132px);aspect-ratio:1;flex:none;pointer-events:auto;cursor:pointer;
+  filter:drop-shadow(0 6px 10px #0009);transform-origin:bottom center}
+.sticker.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.85) rotate(-6deg)}100%{transform:none}}
+.sticker img,.sticker svg{width:100%;height:100%;display:block;object-fit:contain;object-position:bottom center}
+.bubble{position:relative;max-width:min(320px,calc(100vw - 140px));background:#fffaf0;color:var(--paper-ink);
+  border-radius:18px 18px 18px 4px;padding:12px 16px;font-family:var(--ar);font-size:15px;line-height:1.6;direction:rtl;
+  box-shadow:0 10px 30px -8px #000c;margin-bottom:22px;transition:opacity .3s,transform .3s}
+.bubble.hide{opacity:0;transform:translateY(6px)}
+.bubble::before{content:"";position:absolute;left:-7px;bottom:10px;border:8px solid transparent;border-right-color:#fffaf0;border-left:0}
+
+@media (max-width:760px){
+  .shelf{gap:8px;padding:0 4px;flex-wrap:nowrap}
+  .book{width:clamp(40px,11vw,52px)}
+  .book .t{font-size:11px;letter-spacing:.03em}
+  .book .orn{width:16px;height:16px}
+  .stage{place-items:start center;overflow:auto;padding-top:70px}
+  .book3d{--w:min(92vw,440px);--hgt:auto;width:var(--w);height:auto;transform:scale(.8)!important;perspective:none;display:flex;flex-direction:column}
+  .page.left-m{order:-1}
+  .stage.on .book3d,.stage.open .book3d{transform:none!important}
+  .cover{position:relative;height:calc(var(--w)*1.36);transform:none!important}
+  .stage.open .cover{display:none}
+  .page{position:relative;height:auto}
+  .page.left-m{display:none}
+  .stage.open .page.left-m{display:block;min-height:calc(var(--w)*1.1);margin-bottom:16px;background:#0d1534;
+    background-image:radial-gradient(90% 70% at 50% 45%,#1b2a66,#0a1028)}
+  .page.right{display:none}
+  .stage.open .page.right{display:block;margin-bottom:120px}
+  .story{position:relative}
+  .disc-page{position:relative;min-height:calc(var(--w)*1.1)}
+  .bubble{font-size:13px;padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01s!important;animation-duration:.01s!important}
+}
+
+/* magic wand cursor (same as the portfolio) */
+html.wand-on, html.wand-on *{cursor:none !important}
+.wand{position:fixed;left:0;top:0;width:110px;height:auto;z-index:99;pointer-events:none;opacity:0;
+  transform-origin:75px 37px;transition:opacity .3s;will-change:transform;filter:drop-shadow(0 0 10px rgba(160,220,255,.35))}
+html.wand-on .wand{opacity:1}
+.wand.cast{filter:drop-shadow(0 0 18px rgba(255,246,224,.8))}
+.spark{position:fixed;left:0;top:0;z-index:98;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;
+  background:#fff6e0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark .9s ease-out forwards}
+.spark.b{background:#9fd8ff}.spark.p{background:#c9b8ff}
+@keyframes spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(90deg)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span></span>
+  <span class="count" id="count"></span>
+</header>
+
+<section class="hall">
+  <div class="eyebrow"><span data-l="en">Hager Sameh</span><span data-l="ar">هاجر سامح</span></div>
+  <h1><span data-l="en">The Library</span><span data-l="ar">المكتبة</span></h1>
+  <p><span data-l="en">Every project is a book. Pick one from the shelf, read its story, then play the disc.</span><span data-l="ar">كل مشروع كتاب. اختار واحد من الرف، اقرا حكايته، وبعدين شغّل الأسطوانة.</span></p>
+  <div class="viewtog" role="radiogroup" aria-label="Library view">
+    <button type="button" role="radio" data-view="shelf" aria-checked="true" title="Books on the shelf">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M14 6l2-3 2 3 2-3 2 3 2-3 2 3v2H12V6l2-3z" fill="currentColor" opacity=".9" transform="translate(0 -1)"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="10" width="6" height="16" rx="1"/><rect x="16" y="12" width="6" height="14" rx="1"/><path d="M25 12.5l5-1.2 3.4 14-5 1.2z"/><path d="M5 28h30"/></g>
+      <circle cx="11" cy="15" r="1.1" fill="currentColor"/><circle cx="19" cy="17" r="1.1" fill="currentColor"/></svg>
+      <span data-l="en">Shelf</span><span data-l="ar">الرف</span></button>
+    <button type="button" role="radio" data-view="covers" aria-checked="false" title="Covers side by side">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M6 15V9a4 4 0 018 0v6zM6 15h8"/><path d="M26 15V9a4 4 0 018 0v6zM26 15h8"/><path d="M6 29v-6a4 4 0 018 0v6zM6 29h8"/><path d="M26 29v-6a4 4 0 018 0v6zM26 29h8"/></g>
+      <path d="M20 13l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z" fill="currentColor"/></svg>
+      <span data-l="en">Covers</span><span data-l="ar">الأغلفة</span></button>
+  </div>
+</section>
+
+<main class="room">
+  <div class="shelf" id="shelf"></div>
+  <div class="plank" aria-hidden="true"></div>
+  <div class="covers" id="covers" hidden></div>
+  <p class="shelf-note"><span data-l="en">More books are on the way.</span><span data-l="ar">كتب تانية في الطريق.</span></p>
+  <section class="cases" aria-labelledby="casesH">
+    <h2 id="casesH"><span data-l="en">Read the case studies</span><span data-l="ar">اقرا دراسات الحالة</span></h2>
+    <ul><li><a href="case/obour.html"><b>عبور النصر</b><span data-l="en">Educational Game · A two-minute game about the October 1973 crossing, where children discover for themselves why water, not weapons, broke the Bar Lev Line.</span><span data-l="ar">لعبة تعليمية · لعبة في دقيقتين عن عبور أكتوبر 1973، الأطفال بيكتشفوا فيها بنفسهم ليه المية، مش السلاح، هي اللي كسرت خط بارليف.</span></a></li><li><a href="case/hr.html"><b>HR Wish Goal</b><span data-l="en">Comedy Mini-Game · A light dark-comedy game about wishes sent to HR, and the penalty kick that decides them.</span><span data-l="ar">لعبة كوميدية صغيرة · لعبة كوميديا سودا خفيفة عن الأمنيات اللي بتتبعت للـ HR، وضربة الجزاء اللي بتحسمها.</span></a></li><li><a href="case/dearai.html"><b>Dear AI… افهمني</b><span data-l="en">AI Prompt Builder · A prompt studio that teaches the structure of a good image or video prompt, without a single lesson.</span><span data-l="ar">أداة كتابة برومبت · استوديو برومبت بيعلّم تركيبة البرومبت الحلو للصور والفيديو، من غير ولا درس.</span></a></li><li><a href="case/piano.html"><b>Musical Alphabet Piano</b><span data-l="en">Just for Fun · Type a name in Arabic or English and hear it as a little melody.</span><span data-l="ar">للمتعة بس · اكتب اسم بالعربي أو الإنجليزي واسمعه لحن صغير.</span></a></li><li><a href="case/rooms.html"><b>Work Rooms</b><span data-l="en">Team Dashboard · A remote team shown as a building, where every member&#x27;s room shows their status at a glance.</span><span data-l="ar">لوحة متابعة فريق · فريق شغال من البيت معروض كمبنى، وحجرة كل واحد بتوضح حالته من أول نظرة.</span></a></li><li><a href="case/work.html"><b>سؤال صغير</b><span data-l="en">Playful Persuasion · &quot;Work from home tomorrow?&quot; A page where the No button simply refuses to be pressed.</span><span data-l="ar">إقناع بطريقة لعوبة · «بكره شغل من البيت؟» صفحة زرار «لا» فيها مش راضي يتداس.</span></a></li><li><a href="case/flowcash.html"><b>FlowCash</b><span data-l="en">AI Ad Film · A 55-second ad film for a money-tracking app, built entirely with AI from my story and scene-by-scene direction.</span><span data-l="ar">إعلان بالذكاء الاصطناعي · إعلان 55 ثانية لتطبيق بيتابع المصاريف، اتعمل كله بالذكاء الاصطناعي من الحكاية اللي كتبتها وإخراجي لكل مشهد.</span></a></li><li><a href="case/colorquest.html"><b>Color Quest</b><span data-l="en">Design Challenge · A colour-mixing lesson for 6 to 7 year olds: help a jelly shop open by mixing the primary colours into orange, green and purple.</span><span data-l="ar">تحدي تصميم · درس دمج ألوان لأطفال 6 و7 سنين: ساعد محل الجيلي يفتح عن طريق إنك تدمج الألوان الأساسية.</span></a></li></ul>
+  </section>
+</main>
+
+<!-- the open book -->
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Project book">
+  <button class="x" id="closeBook" aria-label="Close book">✕</button>
+  <div class="book3d" id="book3d">
+    <div class="page right"><div class="story" id="story"></div></div>
+    <div class="page left-m"><div class="disc-page" id="discPageM"></div></div>
+    <div class="cover" id="cover">
+      <div class="face front" id="front"></div>
+      <div class="face back-face"><div class="disc-page" id="discPage"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- the work, playing -->
+<div class="screen" id="screen" role="dialog" aria-modal="true" aria-label="Project">
+  <button class="x" id="closeScreen" aria-label="Close project">✕</button>
+  <div class="tv" id="tv"></div>
+</div>
+
+<!-- sticker mascot -->
+<div class="mascot" aria-live="polite">
+  <div class="sticker" id="sticker" title="Hager"></div>
+  <div class="bubble" id="bubble"></div>
+</div>
+
+
+<script>
+/* =====================================================================
+   TO ADD A BOOK: copy one { ... } block below, paste it at the end of
+   BOOKS, and change its text. That's all — the shelf builds itself.
+   image : path to a picture of the work (e.g. "works/space.jpg")
+   video : path to a video of the work (optional, plays on the screen)
+   link  : a web link to the live work (optional)
+   If image is empty, the book uses its drawn artwork (art).
+   ===================================================================== */
+const BOOKS = [
+  {
+    id:"obour", title:"عبور النصر", kind:"Educational Game", color:"#7a4a1c", height:300,
+    art:"", image:"works/obour.jpg", video:"works/obour-demo.mp4", link:"https://hgrsmhmmd-bit.github.io/6_October/",
+    teaser:"دي لعبتي عن حرب أكتوبر 🇪🇬 جرّب تكسر خط بارليف!",
+    story:"A short game about the October 1973 crossing. The player gets three tools to break the Bar Lev Line: a pistol, a grenade and a water cannon. The first two fail and the enemy laughs; only the water cannon brings the sand wall down, and the crossing ends with President Sadat's victory speech.",
+    why:"I wanted children to discover the turning point of the war for themselves instead of memorizing it. Letting them try the wrong tools first makes the right answer, water against sand, stick in their minds.",
+    kind_ar:"لعبة تعليمية",story_ar:"لعبة قصيرة عن عبور أكتوبر 1973. اللاعب معاه تلات أدوات عشان يكسر خط بارليف: مسدس وقنبلة ومدفع مياه. أول اتنين بيفشلوا والعدو بيضحك، ومدفع المياه بس هو اللي بيوقّع الساتر الترابي، والعبور بيخلص بخطاب النصر للرئيس السادات.",why_ar:"كنت عايزة الأطفال يكتشفوا نقطة التحول في الحرب بنفسهم بدل ما يحفظوها. لما يجربوا الأدوات الغلط الأول، الإجابة الصح (المية قدام الرمل) بتثبت في دماغهم.",
+    tools:["Discovery Learning","Game Design","HTML · CSS · JS","AI Visuals","Sound Design"]
+  },
+  {
+    id:"hr", title:"HR Wish Goal", kind:"Comedy Mini-Game", color:"#4a2a7a", height:285,
+    art:"", image:"works/hr.jpg", video:"works/hr-demo.mp4", link:"https://hgrsmhmmd-bit.github.io/Hr-/",
+    teaser:"اكتب أمنيتك للـ HR… وإحنا هنحاول نحققها بطريقة علمية جدًا 😂",
+    story:"A light dark-comedy game. You write a wish to HR: a raise, working from home, even a gorilla. HR agrees on one condition: score a single penalty. You get three tries, but the goal keeps running away. In the end HR hands you its daily report: zero requests fulfilled, and yours is \"under study since 2019\".",
+    why:"Sometimes HR has to say no because of the rules, not because they want to. I wanted a playful way to say that out loud and give the office a minute of laughter.",
+    kind_ar:"لعبة كوميدية صغيرة",story_ar:"لعبة كوميديا سودا خفيفة. بتكتب أمنية للـ HR: علاوة، أو شغل من البيت، أو حتى غوريلا. الـ HR بيوافق بشرط واحد: تجيب جون واحد من ضربة جزاء. معاك تلات محاولات، بس المرمى بيفضل يهرب. وفي الآخر الـ HR بيديك تقريره اليومي: صفر طلبات اتنفذت، وطلبك «تحت الدراسة من 2019».",why_ar:"ساعات الـ HR بيقول لأ عشان القوانين، مش عشان هو عايز. كنت عايزة طريقة لطيفة أقول بيها ده بصوت عالي، وأدّي المكتب دقيقة ضحك.",
+    tools:["Game Design","Pixel-Art Style","Dark Comedy","Web Audio","HTML · CSS · JS"]
+  },
+  {
+    id:"dearai", title:"Dear AI… افهمني", kind:"AI Prompt Builder", color:"#a3346f", height:305,
+    art:"", image:"works/dearai.jpg", video:"works/dearai-demo.mp4", link:"https://hgrsmhmmd-bit.github.io/Dear-AI/",
+    teaser:"مش كل الناس بتعرف تكتب Prompt… بس كل فكرة تستحق تتشاف ✨",
+    story:"A prompt studio for people who don't speak \"prompt\". You pick the shot, subject, place, lighting, style and mood from ready lists, write your own details in Arabic, and get one clean English prompt for images or video, in a general format or ready for Midjourney. A live preview reacts to your choices, and the interface speaks seven languages.",
+    why:"I kept seeing good ideas turn into flat AI images because people didn't know the words. Splitting a prompt into the same parts I use when I plan a scene teaches that structure without a single lesson.",
+    kind_ar:"أداة كتابة برومبت",story_ar:"استوديو برومبت للناس اللي مش بتتكلم «لغة البرومبت». بتختار نوع اللقطة والموضوع والمكان والإضاءة والستايل والإحساس من قوايم جاهزة، وتكتب تفاصيلك بالعربي، وتاخد برومبت إنجليزي واحد نضيف للصور أو الفيديو، بصيغة عامة أو جاهز لـ Midjourney. فيه معاينة بتتغير مع اختياراتك، والواجهة بسبع لغات.",why_ar:"كنت بشوف أفكار حلوة بتطلع صور AI باهتة عشان الناس مش عارفة الكلمات. لما قسّمت البرومبت لنفس الأجزاء اللي بخطط بيها المشهد، الناس اتعلمت التركيبة من غير ولا درس.",
+    tools:["Prompt Design","UX Writing","7 Languages","HTML · CSS · JS"]
+  },
+  {
+    id:"piano", title:"Musical Alphabet Piano", kind:"Just for Fun", color:"#1f2f5c", height:265,
+    art:"", image:"works/piano.jpg", video:"works/piano-demo.mp4", link:"https://hgrsmhmmd-bit.github.io/-Musical-Alphabet-Piano/",
+    teaser:"اكتب اسمك… واسمعه وهو بيغنّي 🎹",
+    story:"Every letter is a piano key and a music symbol. Type a name in English or Arabic, watch it appear on a music staff, hear it as a little melody and download it as a sound file. The notes come from a pentatonic scale, so every name sounds sweet.",
+    why:"A light, playful idea: I wanted people to smile when they hear their own name turned into music, and to send it to their friends.",
+    kind_ar:"للمتعة بس",story_ar:"كل حرف مفتاح بيانو ورمز موسيقي. اكتب اسم بالعربي أو الإنجليزي، شوفه على النوتة، واسمعه لحن صغير، ونزّله ملف صوت. النغمات من سلم خماسي، فكل اسم بيطلع حلو.",why_ar:"فكرة خفيفة ولعوبة: كنت عايزة الناس تبتسم وهي سامعة اسمها بقى موسيقى، وتبعته لصحابها.",
+    tools:["Web Audio","Music Notation","Arabic + English","HTML · CSS · JS"]
+  },
+  {
+    id:"rooms", title:"Work Rooms", kind:"Team Dashboard", color:"#2c4d73", height:290,
+    art:"", image:"works/rooms.jpg", video:"works/rooms-demo.mp4", link:"works/rooms-demo.html",
+    teaser:"الفريق كله في مبنى واحد… وكل واحد ليه حجرته 🏠",
+    story:"A dashboard for teams that work from home. The team is a building and every member has a room that shows their status at a glance: working, in a meeting, away for a while, or on leave. Each room has a pixel-art character drawn in code, a live task counter and the type of work they do. A summary bar counts the whole team, and new rooms can be added as the team grows.",
+    why:"Working remotely with a team needs organisation, but status sheets are boring and easy to ignore. Turning each person into a room with its own light makes the team's day readable in one glance, and a little more fun.",
+    kind_ar:"لوحة متابعة فريق",story_ar:"لوحة متابعة للفرق اللي بتشتغل من البيت. الفريق عبارة عن مبنى، وكل واحد ليه حجرة بتوضح حالته من أول نظرة: شغال، في اجتماع، مش متاح شوية، أو إجازة. كل حجرة فيها شخصية بكسل مرسومة بالكود، وعداد تاسكات، ونوع شغله. فوق فيه شريط بيعدّ الفريق كله، وتقدر تضيف حجرات لما الفريق يكبر.",why_ar:"الشغل من البيت مع فريق محتاج تنظيم، بس جداول الحالة مملة وسهل محدش يبصلها. لما كل شخص بقى حجرة ليها نورها، يوم الفريق بقى بيتقري في نظرة، وبقى ألطف كمان.",
+    tools:["Dashboard Design","Pixel Art in Code","Canvas","HTML · CSS · JS"]
+  },
+  {
+    id:"work", title:"سؤال صغير", kind:"Playful Persuasion", color:"#2b3a55", height:255,
+    art:"", image:"works/work.jpg", video:"works/work-demo.mp4", link:"https://hgrsmhmmd-bit.github.io/work/",
+    teaser:"سؤال صغير… والإجابة معروفة مقدمًا 😌",
+    story:"A tiny interactive question: \"Work from home tomorrow?\" The Yes button wiggles and sends hearts, while the No button runs away every time you get close, with a mouse or a finger. Say yes, and the page throws a party with confetti and cheering.",
+    why:"Half joke, half persuasion design. I wanted to see how far a few playful interactions can nudge someone toward yes, and to make a small request feel fun instead of awkward.",
+    kind_ar:"إقناع بطريقة لعوبة",story_ar:"سؤال تفاعلي صغير: «بكره شغل من البيت؟» زرار أيوه بيتهز ويطلع قلوب، وزرار لا بيهرب كل ما تقرب منه، بالماوس أو بصباعك. قول أيوه، والصفحة تعمل حفلة بالكونفيتي والتصفيق.",why_ar:"نص هزار ونص تصميم إقناع. كنت عايزة أشوف كام تفاعل صغير ممكن يزق حد ناحية «أيوه»، وإزاي طلب بسيط يبقى ممتع بدل ما يبقى محرج.",
+    tools:["Micro-interactions","Persuasive Design","Web Audio","HTML · CSS · JS"]
+  },
+  {
+    id:"flowcash", title:"FlowCash", kind:"AI Ad Film", color:"#1f6b4f", height:280,
+    art:"", image:"works/flowcash.jpg", video:"works/flowcash-demo.mp4", link:"",
+    teaser:"إعلان كامل اتعمل بالـ AI… وأنا اللي كتبت الحكاية وأخرجت كل مشهد 🎬",
+    story:"A 55-second ad for FlowCash, an app that shows where your money goes. A young man buys a new phone, then sits with friends at a burger place and finds his wallet almost empty. In a dark, quiet space his spending floats around him as glowing bubbles until it adds up. He opens FlowCash, sees every pound in clear charts, and is back at the table laughing. Every frame was made with AI from my scene descriptions.",
+    why:"The advertiser gave me only the voice-over. I wrote the idea and the sequence of events, then described every scene and every transition between them, and directed the AI tools until the pictures told the story I had in mind: an embarrassing moment, a calm moment of realisation, and a happy ending.",
+    kind_ar:"إعلان بالذكاء الاصطناعي",story_ar:"إعلان 55 ثانية لـ FlowCash، تطبيق بيوريك فلوسك راحت فين. شاب بيشتري موبايل جديد، وبعدها بيقعد مع صحابه في مطعم برجر ويكتشف إن محفظته تقريبًا فاضية. في مكان ضلمة وهادي، مصاريفه بتطير حواليه في فقاعات منوّرة لحد ما تتجمع. بيفتح FlowCash، ويشوف كل جنيه في رسوم واضحة، ويرجع للترابيزة يضحك. كل لقطة اتعملت بالـ AI من وصفي للمشاهد.",why_ar:"المعلن إداني التعليق الصوتي بس. أنا كتبت الفكرة وتسلسل الأحداث، ووصفت كل مشهد وكل نقلة بين المشاهد، ووجّهت أدوات الذكاء الاصطناعي لحد ما الصور حكت الحكاية اللي في دماغي: موقف محرج، ولحظة إدراك هادية، ونهاية سعيدة.",
+    tools:["Storytelling","Scene Direction","Visual Transitions","AI Images","AI Video"]
+  },
+  {
+    id:"colorquest", title:"Color Quest", kind:"Design Challenge", color:"#d2622a", height:295,
+    art:"", image:"works/colorquest.jpg", video:"works/colorquest-demo.mp4", link:"works/colorquest/story.html",
+    teaser:"كل ألوان الجيلي اختفت! 🍬 تعالى ندمجهم ونفتح المحل سوا",
+    story:"A colour-mixing lesson for children aged 6 to 7. On the opening day of the colourful jelly shop, every jelly colour has vanished and only red, yellow and blue are left. The child drags two colours into a bowl to make orange, green and purple jellies, sees each rule as a simple equation, and fills the shelves until the shop opens.",
+    why:"It was a hiring task for an important company. Children this age learn by doing, so I turned the lesson into a problem they solve with their own hands. I made the idea, the graphics, the character's states and the voice-over, and produced it in Articulate Storyline.",
+    kind_ar:"تحدي تصميم",story_ar:"درس دمج ألوان لأطفال من 6 لـ 7 سنين. في يوم افتتاح محل الجيلي الملوّن، كل ألوان الجيلي اختفت وماباقيش غير الأحمر والأصفر والأزرق. الطفل بيسحب لونين للطبق عشان يصنع جيلي برتقالي وأخضر وبنفسجي، ويشوف كل قاعدة كمعادلة بسيطة، ويملا الرفوف لحد ما المحل يفتح.",why_ar:"كان تاسك عشان أتقبل في شركة مهمة. الأطفال في السن ده بيتعلموا بإيديهم، فحوّلت الدرس لمشكلة بيحلّوها بنفسهم. أنا اللي عملت الفكرة، والجرافيك، وحالات الشخصية، والتعليق الصوتي، والإنتاج النهائي على Articulate Storyline.",
+    tools:["Articulate Storyline","Storytelling","Drag and Drop","Character States","Voice-over"]
+  }
+];
+
+/* What the sticker says. Replace the image paths with your own sticker files
+   (one per mood) — leave empty to keep the placeholder sticker. */
+const MASCOT = {
+  images:{ hello:"stickers/hello.webp", point:"stickers/point.webp", reading:"stickers/reading.webp", excited:"stickers/excited.webp",
+           magic:"stickers/magic.webp", thanks:"stickers/thanks.webp", thinking:"stickers/thinking.webp" },
+  lines:{
+    hello:"أهلًا بيك في مكتبتي 🤍 أنا متحمسة إنها تبقى أكبر مكتبة في العالم، وده مش هيحصل غير بالفيدباك بتاعك. هكون سعيدة جدًا لو قلتلي رأيك بصراحة!",
+    open:"دي قصة العمل… ولما تخلص، دوس على الأسطوانة 💿",
+    play:"يلا بينا! 🎬",
+    back:"عجبك؟ في كتب تانية مستنياك على الرف 📚",
+    soon:"الكتاب ده لسه بيتكتب… قريب جدًا ✍️"
+  }
+};
+</script>
+
+<script>
+const $=s=>document.querySelector(s);
+const AR=()=>window.HS&&HS.lang==='ar';
+const L=(b,f)=>AR()&&b[f+'_ar']?b[f+'_ar']:b[f];
+const U=(en,ar)=>AR()?ar:en;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- drawn artwork (used until a real image is added) ---------- */
+function art(kind,seed){
+  const S={
+    space:`<svg viewBox="0 0 400 400"><defs><radialGradient id="g1" cx="50%" cy="40%"><stop offset="0" stop-color="#2b5f9e"/><stop offset="1" stop-color="#0a1433"/></radialGradient></defs>
+      <rect width="400" height="400" fill="url(#g1)"/>${stars(40,seed)}
+      <circle cx="290" cy="110" r="52" fill="#e9a94b"/><ellipse cx="290" cy="110" rx="86" ry="16" fill="none" stroke="#f6d38c" stroke-width="5" transform="rotate(-18 290 110)"/>
+      <circle cx="90" cy="300" r="120" fill="#3fb5a6" opacity=".9"/><circle cx="60" cy="270" r="18" fill="#2a8a7f"/><circle cx="130" cy="320" r="26" fill="#2a8a7f"/>
+      <g transform="translate(200 230) rotate(35)"><path d="M0-70c22 20 26 60 18 96H-18C-26-10-22-50 0-70z" fill="#f4f1ea"/><circle cy="-22" r="11" fill="#2b5f9e" stroke="#c9a24a" stroke-width="3"/>
+      <path d="M-18 14l-16 26 18-6zM18 14l16 26-18-6z" fill="#b3333f"/><path d="M-10 28h20l-10 34z" fill="#f6d38c"/></g></svg>`,
+    studio:`<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#2a0f1c"/>${stars(18,seed)}
+      <rect x="60" y="70" width="280" height="260" rx="18" fill="#f3ead6"/><rect x="84" y="96" width="232" height="34" rx="8" fill="#b3333f"/>
+      <rect x="100" y="106" width="150" height="12" rx="6" fill="#fbe7c4"/>
+      <g fill="#fff" stroke="#8a6a2a" stroke-width="3"><rect x="90" y="152" width="100" height="58" rx="10"/><rect x="210" y="152" width="100" height="58" rx="10" fill="#d9f2e8" stroke="#2a8a7f"/>
+      <rect x="90" y="226" width="100" height="58" rx="10"/><rect x="210" y="226" width="100" height="58" rx="10" fill="#fbe1e1" stroke="#b3333f"/></g>
+      <path d="M240 182l14 14 26-30" fill="none" stroke="#2a8a7f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M246 244l28 28M274 244l-28 28" stroke="#b3333f" stroke-width="8" stroke-linecap="round"/>
+      <g transform="translate(300 300)"><path d="M0 0l40 16-18 6-6 18z" fill="#d4ab57" stroke="#2a0f1c" stroke-width="3"/></g></svg>`,
+    habit:`<svg viewBox="0 0 400 400"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2366"/><stop offset="1" stop-color="#120a26"/></linearGradient></defs>
+      <rect width="400" height="400" fill="url(#g3)"/>${stars(30,seed)}
+      <path d="M200 60l120 50v90c0 80-60 130-120 150-60-20-120-70-120-150v-90z" fill="#2a1850" stroke="#d4ab57" stroke-width="8"/>
+      <path d="M200 120l22 46 50 6-37 34 10 50-45-25-45 25 10-50-37-34 50-6z" fill="#d4ab57"/>
+      <g fill="#7fd1c4"><path d="M110 300l14-24 14 24-14 12z"/><path d="M270 300l14-24 14 24-14 12z"/></g>
+      <rect x="120" y="335" width="160" height="12" rx="6" fill="#ffffff22"/><rect x="120" y="335" width="112" height="12" rx="6" fill="#7fd1c4"/></svg>`,
+    station:`<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#0f2a1f"/>${stars(20,seed)}
+      <rect x="50" y="80" width="300" height="220" rx="16" fill="#f3ead6"/><rect x="50" y="80" width="300" height="36" rx="16" fill="#1d4a35"/>
+      <circle cx="74" cy="98" r="6" fill="#d4ab57"/><circle cx="94" cy="98" r="6" fill="#f3ead6"/>
+      <g fill="#1d4a35"><rect x="72" y="136" width="120" height="70" rx="10" opacity=".15"/><rect x="208" y="136" width="120" height="70" rx="10" opacity=".15"/><rect x="72" y="218" width="256" height="62" rx="10" opacity=".15"/></g>
+      <g stroke="#1d4a35" stroke-width="6" stroke-linecap="round"><path d="M86 156h20M86 174h60M86 192h40"/></g>
+      <circle cx="268" cy="171" r="24" fill="none" stroke="#b3333f" stroke-width="8" stroke-dasharray="110 200" transform="rotate(-90 268 171)"/>
+      <path d="M90 262l40-20 30 14 40-26 30 18 40-22 40 10" fill="none" stroke="#d4ab57" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M170 300h60l14 40h-88z" fill="#d4ab57"/></svg>`,
+    vox:`<svg viewBox="0 0 400 400"><rect width="400" height="400" fill="#3a160f"/>
+      <path d="M70 60l250 10 10 270-260-6z" fill="#e6d3a8" transform="rotate(-4 200 200)"/>
+      <path d="M110 90l200 6 6 220-210-4z" fill="#f3e6c4" transform="rotate(5 200 200)"/>
+      <g fill="none" stroke="#6b2a1f" stroke-width="4" stroke-linecap="round" opacity=".8">
+        <path d="M140 130c10-14 22 14 34 0s22 14 34 0 22 14 34 0"/><path d="M140 160c12-10 20 10 32 0s20 10 32 0 20 10 32 0"/><path d="M140 190c10-14 22 14 34 0s22 14 34 0"/></g>
+      <g transform="translate(220 260)"><path d="M-40 40c0-50 20-70 40-70s40 20 40 70" fill="#3fb5a6" stroke="#1d4a35" stroke-width="4"/>
+        <circle cy="-46" r="18" fill="#b3333f" stroke="#6b2a1f" stroke-width="4"/><path d="M-60 40h120" stroke="#6b2a1f" stroke-width="5"/></g>
+      <circle cx="120" cy="290" r="34" fill="none" stroke="#d4ab57" stroke-width="6"/><path d="M144 314l26 26" stroke="#d4ab57" stroke-width="8" stroke-linecap="round"/></svg>`
+  };
+  return S[kind]||S.space;
+}
+function stars(n,seed){let s=seed*9301+49297,o="";const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<n;i++)o+=`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*400).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;return o}
+function media(b,i){return b.image?`<img src="${esc(b.image)}" alt="${esc(b.title)}">`:art(b.art,i+1)}
+
+const ORN=`<svg class="corner CL" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  <path d="M4 60V18C4 10 10 4 18 4h42"/><path d="M12 52V22c0-6 4-10 10-10h30"/><path d="M22 22c8 0 12 6 8 12s-12 2-10-4"/>
+  <path d="M34 12c4 6 12 6 14 0M12 34c6 4 6 12 0 14"/></g><circle cx="22" cy="22" r="3" fill="#b3333f"/></svg>`;
+const corners=["tl","tr","bl","br"].map(c=>ORN.replace("CL",c)).join("");
+
+/* ---------- shelf ---------- */
+const shelf=$("#shelf");
+function buildShelf(){
+  shelf.innerHTML="";
+  BOOKS.forEach((b,i)=>{
+    const el=document.createElement("button");el.className="book";
+    el.style.setProperty("--c",b.color);el.style.setProperty("--h",(b.height||270)+"px");
+    el.setAttribute("aria-label",`Open ${b.title}`);
+    el.innerHTML=`<span class="spine"><span class="band"></span><svg class="orn" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z" fill="currentColor"/></svg>
+      <span class="t">${esc(b.title)}</span><span class="band"></span></span>`;
+    el.addEventListener("mouseenter",()=>say(b.teaser,"point"));
+    el.addEventListener("focus",()=>say(b.teaser,"point"));
+    el.addEventListener("click",()=>openBook(i));
+    shelf.appendChild(el);
+  });
+  const add=document.createElement("div");add.className="book add";add.setAttribute("aria-hidden","true");
+  add.innerHTML=`<span class="spine"><span class="t">${U('Next book','الكتاب الجاي')}</span></span>`;add.addEventListener("mouseenter",()=>say(MASCOT.lines.soon,"thinking"));shelf.appendChild(add);
+  $("#count").textContent=U(BOOKS.length+" books",BOOKS.length+" كتب");
+}
+buildShelf();
+
+/* ---------- covers view ---------- */
+function buildCovers(){const box=$("#covers");box.innerHTML="";
+  BOOKS.forEach((b,i)=>{const el=document.createElement("button");el.className="cv";el.type="button";el.style.setProperty("--c",b.color);
+    el.setAttribute("aria-label",(AR()?"افتح ":"Open ")+b.title);
+    el.innerHTML=`<span class="pages"></span><span class="peek">${esc(U("Open me…","افتحني…"))}</span>
+      <span class="front"><span class="fr"></span><span class="star">★</span><span class="in"><span class="k">${esc(L(b,"kind"))}</span>
+      <span class="w">${media(b,i)}</span><h3>${esc(b.title)}</h3></span></span>`;
+    el.addEventListener("mouseenter",()=>say(b.teaser,"point"));el.addEventListener("click",()=>openBook(i));box.appendChild(el)})}
+function setView(v){const c=v==="covers";document.body.classList.toggle("v-covers",c);$("#covers").hidden=!c;
+  document.querySelectorAll(".viewtog button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.view===v)));
+  try{localStorage.setItem("hs-libview",v)}catch(e){}}
+document.querySelectorAll(".viewtog button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+buildCovers();
+try{setView(localStorage.getItem("hs-libview")||"shelf")}catch(e){setView("shelf")}
+
+/* ---------- open a book ---------- */
+const stage=$("#stage");let current=-1;
+function openBook(i){
+  const b=BOOKS[i];current=i;
+  $("#front").style.setProperty("--c",b.color);$("#front").style.background="";
+  $("#front").innerHTML=`<div class="frame"></div>${corners}
+    <div class="cover-in"><div class="kind">${esc(L(b,"kind"))}</div><h2>${esc(b.title)}</h2>
+    <div class="arch">${media(b,i)}</div>
+    <div class="tools">${b.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    <div class="open-hint">${U("Tap the cover to open","دوس على الغلاف عشان يتفتح")}</div></div>`;
+  $("#front").style.backgroundColor=b.color;
+  const disc=`<div class="frame"></div>${corners}
+    <button class="disc" aria-label="Play ${esc(b.title)}"><span class="label">${media(b,i)}</span><span class="hub"></span></button>
+    <div class="disc-cap">${U("Press the disc to play","دوس على الأسطوانة عشان تشتغل")}</div>`;
+  $("#discPage").innerHTML=disc;$("#discPageM").innerHTML=disc;
+  $("#story").innerHTML=`<div class="kind">${esc(L(b,"kind"))}</div><h3>${esc(b.title)}</h3>
+    <p class="drop">${esc(L(b,"story"))}</p><h4>${U("Why I made it","عملته ليه")}</h4><p>${esc(L(b,"why"))}</p>
+    <h4>${U("Made with","اتعمل بـ")}</h4><div class="tools">${b.tools.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    <a class="btn" style="margin-top:6px;align-self:flex-start;color:var(--rose);border-color:var(--rose)" href="case/${b.id}.html">${U("Read the full case study →","اقرا دراسة الحالة كاملة ←")}</a>
+    <div class="pageno">— ${i+1} —</div>`;
+  document.querySelectorAll(".disc").forEach(d=>d.addEventListener("click",()=>play(d)));
+  stage.classList.remove("open");stage.classList.add("on");
+  say(b.teaser,"excited");
+  setTimeout(()=>$("#cover").focus?.(),50);
+}
+$("#cover").addEventListener("click",()=>{
+  if(stage.classList.contains("open"))return;
+  stage.classList.add("open");say(MASCOT.lines.open,"reading");
+});
+function closeBook(){stage.classList.remove("on","open");say(MASCOT.lines.back,"thanks")}
+$("#closeBook").addEventListener("click",closeBook);
+
+/* ---------- play the disc ---------- */
+const screen=$("#screen");
+function play(d){
+  if(d.classList.contains("spin"))return;
+  d.classList.add("spin");say(MASCOT.lines.play,"magic");
+  setTimeout(()=>{
+    const b=BOOKS[current];
+    const body=b.video?`<video src="${esc(b.video)}" controls autoplay playsinline></video>`:media(b,current);
+    $("#tv").innerHTML=`<div class="glass">${body}<span class="flash"></span></div>
+      <div class="tv-bar"><div><h3>${esc(b.title)}</h3><p>${esc(L(b,"kind"))} · ${b.tools.map(esc).join(" · ")}</p></div>
+      ${b.link?`<a class="btn" href="${esc(b.link)}" target="_blank" rel="noopener">${U("Open the live work ↗","افتح الشغل نفسه ↗")}</a>`:
+        `<span class="example">Example artwork — add the real video, images or link in BOOKS</span>`}</div>`;
+    screen.classList.add("on");document.body.classList.add("playing");d.classList.remove("spin");
+  },1250);
+}
+$("#closeScreen").addEventListener("click",()=>{screen.classList.remove("on");document.body.classList.remove("playing");$("#tv").innerHTML="";say(MASCOT.lines.open,"reading")});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;
+  if(screen.classList.contains("on"))$("#closeScreen").click();else if(stage.classList.contains("on"))closeBook()});
+
+/* ---------- sticker mascot ---------- */
+// Placeholder sticker until Hager adds her own: a die-cut star badge with her initials.
+const PLACEHOLDER=`<svg viewBox="0 0 120 120"><path d="M60 4l14 20 24-4-2 24 20 14-16 18 8 23-24 2-10 22-14-18-14 18-10-22-24-2 8-23L0 58l20-14-2-24 24 4z" fill="#fff"/>
+  <path d="M60 12l12 17 21-3-2 21 17 12-14 16 7 20-21 2-9 19-11-15-11 15-9-19-21-2 7-20-14-16 17-12-2-21 21 3z" fill="#16445f"/>
+  <circle cx="60" cy="60" r="30" fill="#0b1430" stroke="#d4ab57" stroke-width="3"/>
+  <text x="60" y="69" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="24" font-weight="700" fill="#d4ab57">HS</text></svg>`;
+const sticker=$("#sticker"),bubble=$("#bubble");let sayT;
+function say(text,mood="hello"){
+  const img=MASCOT.images[mood]||MASCOT.images.hello;
+  sticker.innerHTML=img?`<img src="${esc(img)}" alt="Hager's sticker">`:PLACEHOLDER;
+  sticker.classList.remove("pop");void sticker.offsetWidth;sticker.classList.add("pop");
+  bubble.classList.add("hide");clearTimeout(sayT);
+  sayT=setTimeout(()=>{bubble.textContent=text;bubble.classList.remove("hide");
+    if(matchMedia("(max-width:760px)").matches&&mood!=="hello")sayT=setTimeout(()=>bubble.classList.add("hide"),5000)},160);
+}
+sticker.addEventListener("click",()=>bubble.classList.toggle("hide"));
+say(MASCOT.lines.hello,"hello");
+</script>
+
+
+<script src="shared/nav.js"></script>
+<script>if(HS.lang==="ar"){buildShelf();buildCovers()}addEventListener("hslang",()=>{buildShelf();buildCovers();if(stage.classList.contains("on")&&current>=0){const o=stage.classList.contains("open");openBook(current);if(o)stage.classList.add("open")}})</script>
+</body>
+</html>
